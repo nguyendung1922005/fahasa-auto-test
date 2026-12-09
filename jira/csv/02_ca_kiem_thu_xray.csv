@@ -1,0 +1,115 @@
+TCID,Summary,Priority,Labels,Precondition,Action,Data,Expected Result
+TC_HOME_01,[TC_HOME_01] Trang chủ tải thành công với đúng tiêu đề,High,KB-01 YC-01,Có kết nối mạng,1. Mở trang chủ,URL: /,
+TC_HOME_01,,,,,2. Đọc tiêu đề tab,,"Trang tải xong, tiêu đề tab là ""SAHAFA - BOOK STORE"""
+TC_HOME_02,"[TC_HOME_02] Header hiển thị logo, ô tìm kiếm, giỏ hàng",High,KB-01 YC-02,Đã mở https://sahafa.dungcan.id.vn,1. Quan sát header,Không,"Logo Sahafa, ô tìm kiếm (nhập được) và icon giỏ hàng đều hiển thị"
+TC_HOME_03,[TC_HOME_03] Hiển thị đủ các khu vực nội dung chính,Medium,KB-01 YC-03,Đã mở https://sahafa.dungcan.id.vn,1. Cuộn hết trang chủ,Không,
+TC_HOME_03,,,,,2. Kiểm tra các tiêu đề khu vực,,"Có đủ: Top Bán Chạy Nhất, Flash Sale (Kết thúc trong), Danh mục sách, Xu hướng mua sắm, Sách mới tuyển chọn, Gợi ý cho bạn"
+TC_HOME_04,"[TC_HOME_04] ""Top Bán Chạy Nhất"" khớp dữ liệu API",Medium,KB-02 YC-04,Đã mở https://sahafa.dungcan.id.vn,1. Gọi API lấy 4 sách bán chạy nhất,API: /api/books?sort=total_sold&order=DESC&limit=4,
+TC_HOME_04,,,,,2. Đọc 4 sách ở khu Top Bán Chạy,,4 sách trên giao diện trùng với 4 sách API trả về (sắp xếp theo lượt bán giảm dần)
+TC_HOME_05,[TC_HOME_05] Click sách ở trang chủ mở trang chi tiết,High,KB-01 YC-05,Đã mở https://sahafa.dungcan.id.vn,1. Click thẻ sách đó ở khu Top Bán Chạy,Sách bán chạy nhất (lấy từ API /api/books?sort=total_sold),"Chuyển sang trang /books/..., tiêu đề h1 đúng tên sách đã click"
+TC_HOME_06,[TC_HOME_06] Click logo quay về trang chủ,Low,KB-01 YC-02,Đang ở trang /books/the-hobbit,1. Click logo Sahafa,Không,Quay về URL /
+TC_HOME_07,[TC_HOME_07] Đồng hồ đếm ngược Flash Sale chạy,Low,KB-02 YC-06,Đã mở https://sahafa.dungcan.id.vn,1. Đọc giá trị đồng hồ,Không,
+TC_HOME_07,,,,,"2. Chờ 2,5 giây",,
+TC_HOME_07,,,,,3. Đọc lại,,Giá trị đồng hồ thay đổi (đang đếm ngược)
+TC_HOME_08,[TC_HOME_08] Không có ảnh bị lỗi trên trang chủ,Low,KB-03 YC-39,Đã mở https://sahafa.dungcan.id.vn,1. Cuộn hết trang để tải ảnh,Không,
+TC_HOME_08,,,,,2. Kiểm tra mọi thẻ img,,Không có ảnh nào tải lỗi (naturalWidth = 0)
+TC_HOME_09,[TC_HOME_09] Không có lỗi JavaScript khi tải trang chủ,Medium,KB-03 YC-39,Đã mở https://sahafa.dungcan.id.vn,1. Tải lại trang,Không,
+TC_HOME_09,,,,,2. Thu thập console error và lỗi JS,,Không có lỗi console / lỗi JS chưa bắt
+TC_HOME_10,[TC_HOME_10] Hiệu năng: trang chủ DOMContentLoaded dưới 5 giây,Medium,KB-03 YC-37,Đã mở https://sahafa.dungcan.id.vn,1. Mở trang chủ,Ngưỡng: 5000 ms,
+TC_HOME_10,,,,,2. Đọc Navigation Timing,,DOMContentLoaded < 5000 ms
+TC_HOME_11,[TC_HOME_11] Nhãn % giảm giá Flash Sale khớp giá thực tế,High,KB-02 YC-07,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Lấy danh sách flash sale,API: /api/books/flash-sale,
+TC_HOME_11,,,,,2. Tính % giảm = 1 - giá bán / giá gốc,,
+TC_HOME_11,,,,,3. So với nhãn discount,,Nhãn % lệch không quá 1% so với % giảm thực tế
+TC_SEARCH_01,"[TC_SEARCH_01] Tìm theo tên sách, nhấn Enter",High,KB-04 YC-08,Đã mở https://sahafa.dungcan.id.vn,"1. Nhập ""hobbit"" vào ô tìm kiếm",Từ khóa: hobbit,
+TC_SEARCH_01,,,,,2. Nhấn Enter,,"URL /books?search=hobbit, ""Tìm thấy 1 cuốn sách"", hiện The Hobbit"
+TC_SEARCH_02,[TC_SEARCH_02] Tìm bằng nút kính lúp,Medium,KB-04 YC-08,Đã mở https://sahafa.dungcan.id.vn,"1. Nhập ""Sapiens""",Từ khóa: Sapiens,
+TC_SEARCH_02,,,,,2. Bấm nút kính lúp,,Hiện sách Sapiens
+TC_SEARCH_03,[TC_SEARCH_03] Tìm theo tên tác giả,High,KB-04 YC-09,Đã mở https://sahafa.dungcan.id.vn,"1. Nhập ""Tolkien""",Từ khóa: Tolkien,
+TC_SEARCH_03,,,,,2. Nhấn Enter,,"Tìm thấy ≥ 1 sách, mọi kết quả có tác giả Tolkien (placeholder ghi ""Tìm kiếm sách, tác giả..."")"
+TC_SEARCH_04,[TC_SEARCH_04] Tìm kiếm không phân biệt hoa thường,Medium,KB-04 YC-10,Đã mở https://sahafa.dungcan.id.vn,"1. Nhập ""HoBBiT""",Từ khóa: HoBBiT,
+TC_SEARCH_04,,,,,2. Nhấn Enter,,Hiện The Hobbit
+TC_SEARCH_05,[TC_SEARCH_05] Tự loại bỏ khoảng trắng thừa đầu/cuối,Medium,KB-04 YC-11,Đã mở https://sahafa.dungcan.id.vn,1. Nhập từ khóa có 3 khoảng trắng hai đầu,"Từ khóa: ""   hobbit   """,
+TC_SEARCH_05,,,,,2. Nhấn Enter,,"Hiện The Hobbit như khi nhập ""hobbit"""
+TC_SEARCH_06,[TC_SEARCH_06] Tìm kiếm tiếng Việt có dấu,Medium,KB-04 YC-10,Đã mở https://sahafa.dungcan.id.vn,"1. Nhập ""Bạch Dạ Hành""",Từ khóa: Bạch Dạ Hành,
+TC_SEARCH_06,,,,,2. Nhấn Enter,,Hiện sách Bạch Dạ Hành
+TC_SEARCH_07,[TC_SEARCH_07] Từ khóa không tồn tại hiển thị thông báo,Medium,KB-05 YC-12,Đã mở https://sahafa.dungcan.id.vn,1. Nhập từ khóa,Từ khóa: zzqqxxkhongtontai,
+TC_SEARCH_07,,,,,2. Nhấn Enter,,
+TC_SEARCH_07,,,,,"3. Bấm ""Về trang chủ""",,"Hiện ""Tìm thấy 0 cuốn sách"" và ""Không tìm thấy sách hoặc tác giả nào phù hợp.""; nút Về trang chủ quay về /"
+TC_SEARCH_08,[TC_SEARCH_08] Từ khóa rỗng không thực hiện tìm kiếm,Low,KB-05 YC-13,Đã mở https://sahafa.dungcan.id.vn,1. Để trống ô tìm kiếm,Từ khóa: rỗng,
+TC_SEARCH_08,,,,,2. Nhấn Enter,,Không chuyển sang trang kết quả tìm kiếm
+TC_SEARCH_09,[TC_SEARCH_09] Chống XSS qua ô tìm kiếm,High,KB-05 YC-15,Đã mở https://sahafa.dungcan.id.vn,1. Nhập chuỗi XSS,Từ khóa: <img src=x onerror=alert(1)>,
+TC_SEARCH_09,,,,,2. Nhấn Enter,,
+TC_SEARCH_09,,,,,3. Theo dõi hộp thoại alert,,Không có alert nào; chuỗi được hiển thị nguyên văn dưới dạng chữ
+TC_SEARCH_10,[TC_SEARCH_10] Gợi ý hiển thị khi đang gõ,Low,KB-04 YC-14,Đã mở https://sahafa.dungcan.id.vn,"1. Gõ ""hob"" vào ô tìm kiếm (không nhấn Enter)",Gõ từng ký tự: hob,Danh sách gợi ý dưới ô tìm kiếm có The Hobbit
+TC_SEARCH_11,[TC_SEARCH_11] Ký tự đặc biệt / SQL không làm lỗi trang,High,KB-05 YC-15,Đã mở https://sahafa.dungcan.id.vn,1. Nhập chuỗi,Từ khóa: ' OR 1=1 -- %_&,
+TC_SEARCH_11,,,,,2. Nhấn Enter,,"Trang kết quả hiển thị bình thường, không có ""Lỗi máy chủ"""
+TC_FILTER_01,[TC_FILTER_01] Lọc theo danh mục hiển thị đúng số sách,High,KB-06 YC-16,Đã mở https://sahafa.dungcan.id.vn,1. Đếm số sách mỗi danh mục qua API,"category = horror, fantasy, mystery; số sách mong đợi lấy từ /api/books",
+TC_FILTER_01,,,,,2. Mở /books?category=<slug>,,"Trang hiện ""Tìm thấy N cuốn sách"" với N = số sách của danh mục"
+TC_FILTER_02,[TC_FILTER_02] Click danh mục ở trang chủ mở danh sách sách,High,KB-06 YC-16,Đã mở https://sahafa.dungcan.id.vn,1. Click danh mục Giả Tưởng ở khu Danh mục sách,Danh mục: Giả Tưởng (fantasy),URL có category=fantasy và có ít nhất 1 sách
+TC_DETAIL_01,[TC_DETAIL_01] Thông tin sách khớp dữ liệu API,High,KB-07 YC-18,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Gọi /api/books/the-hobbit,Sách: the-hobbit,
+TC_DETAIL_01,,,,,2. Mở /books/the-hobbit,,
+TC_DETAIL_01,,,,,"3. So tên, giá, tác giả, NXB, mô tả, đã bán",,Mọi thông tin trên trang khớp với API
+TC_DETAIL_02,"[TC_DETAIL_02] Sách còn hàng: hiện ""Còn hàng"", nút mua bấm được",High,KB-07 YC-19,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở /books/the-hobbit,Sách: the-hobbit,"Hiện ""Còn hàng""; nút Thêm vào giỏ và Mua Ngay bật"
+TC_DETAIL_03,"[TC_DETAIL_03] Sách hết hàng: hiện ""Hết hàng"", khóa nút mua",High,KB-07 YC-19,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở /books/sach-het,Sách: sach-het,"Hiện ""Hết hàng""; nút Thêm vào giỏ và Mua Ngay bị khóa"
+TC_DETAIL_04,[TC_DETAIL_04] Nút + / - thay đổi số lượng,Medium,KB-08 YC-20,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Bấm + hai lần,Sách: the-hobbit,
+TC_DETAIL_04,,,,,2. Bấm - một lần,,Số lượng 1 → 3 → 2
+TC_DETAIL_05,[TC_DETAIL_05] Biên dưới: số lượng không nhỏ hơn 1,Medium,KB-08 YC-20,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Bấm - hai lần,Số lượng ban đầu = 1,Số lượng vẫn là 1
+TC_DETAIL_06,[TC_DETAIL_06] Biên trên: số lượng không vượt tồn kho,High,KB-08 YC-20,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở sách,"Sách có tồn kho nhỏ nhất (lấy từ API, lúc chạy là 9)",
+TC_DETAIL_06,,,,,2. Bấm + (tồn kho + 3) lần,,Số lượng dừng ở tồn kho
+TC_DETAIL_07,[TC_DETAIL_07] Ô số lượng không cho nhập tay,Low,KB-08 YC-20,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Thử nhập vào ô số lượng,Sách: the-hobbit,Ô số lượng readonly
+TC_DETAIL_08,[TC_DETAIL_08] Slug không tồn tại hiển thị thông báo,Medium,KB-07 YC-21,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở URL,URL: /books/khong-ton-tai-abc123,
+TC_DETAIL_08,,,,,"2. Bấm ""Quay lại trang chủ""",,"Hiện ""Không tìm thấy sách này.""; nút quay về /"
+TC_DETAIL_09,"[TC_DETAIL_09] Breadcrumb ""Trang chủ"" quay về trang chủ",Low,KB-07 YC-22,Đang ở /books/the-hobbit,"1. Click ""Trang chủ"" trên breadcrumb",Không,Quay về URL /
+TC_DETAIL_10,[TC_DETAIL_10] Mọi sách có giá bán hợp lệ (> 0),Low,KB-07 YC-23,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Lấy toàn bộ sách,Toàn bộ sách từ /api/books?limit=1000,
+TC_DETAIL_10,,,,,2. Kiểm tra giá từng sách,,Mọi sách có giá > 0
+TC_CART_01,"[TC_CART_01] ""Thêm vào giỏ"" khi chưa đăng nhập yêu cầu đăng nhập",High,KB-09 YC-24,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở sách,Sách: the-hobbit,
+TC_CART_01,,,,,2. Bấm Thêm vào giỏ,,"Thông báo ""Vui lòng đăng nhập để mua sắm!"", ở lại trang sách"
+TC_CART_02,"[TC_CART_02] ""Mua Ngay"" khi chưa đăng nhập không vào thanh toán",High,KB-09 YC-25,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở sách,Sách: the-hobbit,
+TC_CART_02,,,,,2. Bấm Mua Ngay,,Thông báo yêu cầu đăng nhập và KHÔNG chuyển sang /checkout
+TC_CART_03,[TC_CART_03] Giỏ hàng trống khi chưa đăng nhập,Medium,KB-09 YC-26,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở /cart,URL: /cart,
+TC_CART_03,,,,,"2. Bấm ""MUA SẮM NGAY""",,"Hiện ""Giỏ Hàng (0 sản phẩm)"", ""Giỏ hàng của bạn đang trống.""; nút chuyển khỏi /cart"
+TC_CART_04,[TC_CART_04] Truy cập thẳng /checkout khi chưa đăng nhập bị chặn,High,KB-09 YC-25,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở thẳng /checkout,URL: /checkout,"Không hiện form ""ĐỊA CHỈ GIAO HÀNG"" (chuyển hướng hoặc yêu cầu đăng nhập)"
+TC_AUTH_01,[TC_AUTH_01] Mở popup đăng nhập từ header,High,KB-10 YC-27,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Hover icon tài khoản,Không,
+TC_AUTH_01,,,,,2. Bấm Đăng nhập,,"Popup hiện ô Email, Mật khẩu, link Quên mật khẩu"
+TC_AUTH_02,[TC_AUTH_02] Chuyển sang tab Đăng ký hiển thị đủ trường,Medium,KB-11 YC-27,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập),1. Bấm tab Đăng ký,Không,"Hiện Họ tên, Email, Mật khẩu, nút Đăng ký"
+TC_AUTH_03,"[TC_AUTH_03] Nút ""Hiện"" hiển thị mật khẩu",Low,KB-10 YC-27,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập),1. Nhập mật khẩu,Mật khẩu: abc12345,
+TC_AUTH_03,,,,,"2. Bấm ""Hiện""",,Ô mật khẩu đổi type từ password sang text
+TC_AUTH_04,[TC_AUTH_04] Bỏ trống email và mật khẩu bị chặn,High,KB-10 YC-29,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập),1. Bấm Đăng nhập,"Email: rỗng, Mật khẩu: rỗng",Trình duyệt báo trường bắt buộc; không gửi request /api/auth/login
+TC_AUTH_05,[TC_AUTH_05] Email sai định dạng bị chặn,Medium,KB-10 YC-29,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập),1. Nhập dữ liệu,"Email: email-sai-dinh-dang, Mật khẩu: Matkhau123",
+TC_AUTH_05,,,,,2. Bấm Đăng nhập,,Báo lỗi định dạng email
+TC_AUTH_06,[TC_AUTH_06] Đăng nhập sai thông tin hiển thị lỗi,High,KB-10 YC-30,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập),1. Nhập dữ liệu,"Email: khongtontai_autotest@example.com, Mật khẩu: SaiMatKhau123",
+TC_AUTH_06,,,,,2. Bấm Đăng nhập,,"API trả 4xx; hiện ""Email hoặc mật khẩu không đúng""; vẫn ở popup"
+TC_AUTH_07,[TC_AUTH_07] Chống SQL Injection ở form đăng nhập,High,KB-10 YC-31,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập),1. Nhập dữ liệu,"Email: admin@sahafa.com, Mật khẩu: ' OR '1'='1' --",
+TC_AUTH_07,,,,,2. Bấm Đăng nhập,,"API trả 4xx (không đăng nhập được, không lỗi 5xx)"
+TC_AUTH_08,[TC_AUTH_08] Đăng ký: email sai định dạng bị chặn,Medium,KB-11 YC-32,"Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập), chuyển sang tab Đăng ký. Request /api/auth/register bị chặn để không tạo tài khoản rác",1. Nhập dữ liệu,"Họ tên: Nguyễn Văn Test, Email: abc, Mật khẩu: Matkhau123",
+TC_AUTH_08,,,,,2. Bấm Đăng ký,,Báo lỗi định dạng email
+TC_AUTH_09,[TC_AUTH_09] Đăng ký: mật khẩu dưới 8 ký tự bị chặn,High,KB-11 YC-32,"Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập), chuyển sang tab Đăng ký. Request /api/auth/register bị chặn để không tạo tài khoản rác",1. Nhập dữ liệu,"Họ tên: Nguyễn Văn Test, Email hợp lệ ngẫu nhiên, Mật khẩu: 123",
+TC_AUTH_09,,,,,2. Bấm Đăng ký,,Form không gửi request đăng ký (placeholder yêu cầu tối thiểu 8 ký tự)
+TC_AUTH_10,[TC_AUTH_10] Đăng ký: bỏ trống họ tên bị chặn,Medium,KB-11 YC-32,"Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập), chuyển sang tab Đăng ký. Request /api/auth/register bị chặn để không tạo tài khoản rác",1. Nhập dữ liệu,"Họ tên: rỗng, Email hợp lệ, Mật khẩu: Matkhau123",
+TC_AUTH_10,,,,,2. Bấm Đăng ký,,Form không gửi request đăng ký
+TC_AUTH_11,[TC_AUTH_11] Đăng nhập thành công với tài khoản hợp lệ,High,KB-10 YC-28,"Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập). Có tài khoản test (biến môi trường TEST_EMAIL, TEST_PASSWORD)","1. Nhập email, mật khẩu đúng",Tài khoản test của nhóm,
+TC_AUTH_11,,,,,2. Bấm Đăng nhập,,"API trả 200, popup đóng, ở trạng thái đã đăng nhập"
+TC_API_01,[TC_API_01] GET /api/books trả danh sách hợp lệ,High,KB-12 YC-36,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,GET /api/books,
+TC_API_01,,,,,2. Kiểm tra status và cấu trúc JSON,,"200, success = true, data là mảng không rỗng, mỗi sách có book_id, book_title, book_slug, price"
+TC_API_02,[TC_API_02] Tham số limit giới hạn số bản ghi,Medium,KB-12 YC-36,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,GET /api/books?limit=4,data có ≤ 4 phần tử
+TC_API_03,[TC_API_03] Sắp xếp theo total_sold giảm dần,Medium,KB-12 YC-04 YC-36,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,GET /api/books?sort=total_sold&order=DESC&limit=10,
+TC_API_03,,,,,2. Kiểm tra thứ tự total_sold,,total_sold giảm dần
+TC_API_04,[TC_API_04] Tìm kiếm qua API trả kết quả liên quan,Medium,KB-12 YC-36,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,GET /api/books?search=hobbit,"Có kết quả, mọi tên sách chứa ""hobbit"""
+TC_API_05,[TC_API_05] GET /api/books/genres có slug duy nhất,Low,KB-12 YC-17,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,GET /api/books/genres,
+TC_API_05,,,,,2. Kiểm tra trùng slug,,"Danh sách không rỗng, genre_slug không trùng"
+TC_API_06,[TC_API_06] Chi tiết sách theo slug,High,KB-12 YC-18,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,GET /api/books/the-hobbit,"200, book_title = The Hobbit, stock_quantity ≥ 0, có tác giả"
+TC_API_07,[TC_API_07] Slug không tồn tại trả 404,Medium,KB-12 YC-21,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,GET /api/books/khong-ton-tai-abc123,HTTP 404
+TC_API_08,[TC_API_08] Lọc theo category không gây lỗi máy chủ,High,KB-12 YC-17,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi từng request,GET /api/books?category=horror và ?category=fantasy,HTTP 200
+TC_API_09,[TC_API_09] Đăng nhập sai qua API trả 400/401 kèm thông báo,High,KB-13 YC-30,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,"POST /api/auth/login {email: khongtontai_autotest@example.com, password: SaiMatKhau123}","400 hoặc 401, success = false, có message"
+TC_API_10,[TC_API_10] Đăng nhập thiếu trường trả lỗi 4xx,Medium,KB-13 YC-30,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,POST /api/auth/login {},"Status 4xx, không phải 5xx"
+TC_API_11,[TC_API_11] Flash sale: giá sau giảm không lớn hơn giá gốc,Medium,KB-12 YC-07,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,1. Gửi request,GET /api/books/flash-sale,
+TC_API_11,,,,,2. So price với oldPrice,,price ≤ oldPrice với mọi sách
+TC_API_12,[TC_API_12] Thời gian phản hồi API dưới 2 giây,Medium,KB-12 YC-38,Có kết nối mạng tới https://sahafa.dungcan.id.vn/api,"1. Gửi request, đo thời gian",GET /api/books?limit=10; ngưỡng 2000 ms,Phản hồi < 2000 ms
+TC_NAV_01,[TC_NAV_01] Các trang tĩnh tải được và có nội dung,Medium,KB-14 YC-34,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở lần lượt từng trang,"11 trang: /about, /blog, /flash-sale, /gift-card, /trending, /new-arrivals, /suggestions, 3 trang /policy/..., /store-system","HTTP 200, không hiện ""Trang không tìm thấy"", nội dung chính > 20 ký tự"
+TC_NAV_02,[TC_NAV_02] Đường dẫn không tồn tại hiển thị trang 404,Medium,KB-14 YC-35,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn,1. Mở URL,URL: /trang-khong-ton-tai-xyz,
+TC_NAV_02,,,,,"2. Bấm ""Về trang chủ""",,"Hiện 404, ""Trang không tìm thấy""; nút quay về /"
+TC_NAV_03,[TC_NAV_03] Link chính sách trong popup đăng nhập trỏ tới trang thật,Low,KB-14 YC-33,Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập),"1. Đọc href của link ""Điều khoản sử dụng"" và ""Chính sách bảo mật""",Không,"href trỏ tới trang /policy/... (không phải ""#"")"
+TC_RESP_01,[TC_RESP_01] Không tràn ngang trên điện thoại,Medium,KB-15 YC-40,Giả lập Pixel 7,1. Mở từng trang,"4 trang: /, /books/the-hobbit, /books?search=hobbit, /cart",
+TC_RESP_01,,,,,2. So scrollWidth với chiều rộng màn hình,,Trang không rộng hơn màn hình
+TC_RESP_02,[TC_RESP_02] Tìm kiếm dùng được trên điện thoại,Medium,KB-15 YC-40,Giả lập Pixel 7. Đã mở https://sahafa.dungcan.id.vn,"1. Nhập ""hobbit""",Từ khóa: hobbit,
+TC_RESP_02,,,,,2. Nhấn Enter,,Ô tìm kiếm hiển thị; hiện The Hobbit

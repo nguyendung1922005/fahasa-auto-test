@@ -1,0 +1,224 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="14" skipped="1" tests="82" time="106.177" timestamp="2026-12-09T17:17:23.972889+07:00" hostname="LAPTOP-IN615LE1"><testcase classname="tests.test_api" name="test_tc_api_01_danh_sach_sach" time="0.175"><properties><property name="ma_tc" value="TC_API_01" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-36" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_02_tham_so_limit" time="0.101"><properties><property name="ma_tc" value="TC_API_02" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-36" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_03_sap_xep_theo_luot_ban" time="0.140"><properties><property name="ma_tc" value="TC_API_03" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-04, YC-36" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_04_tim_kiem" time="0.099"><properties><property name="ma_tc" value="TC_API_04" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-36" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_05_danh_muc_slug_duy_nhat" time="0.086"><properties><property name="ma_tc" value="TC_API_05" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-17" /><property name="uu_tien" value="Thấp" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_06_chi_tiet_sach" time="0.100"><properties><property name="ma_tc" value="TC_API_06" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-18" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_07_slug_khong_ton_tai" time="0.123"><properties><property name="ma_tc" value="TC_API_07" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-21" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_08_loc_danh_muc_khong_loi_may_chu[horror]" time="0.089"><properties><property name="ma_tc" value="TC_API_08" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-17" /><property name="uu_tien" value="Cao" /></properties><failure message="AssertionError: {&quot;success&quot;:false,&quot;message&quot;:&quot;Lỗi máy chủ&quot;}&#10;assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">api = &lt;helpers.Api object at 0x0000011406863380&gt;, slug = 'horror'
+
+    @pytest.mark.parametrize("slug", ["horror", "fantasy"])
+    def test_tc_api_08_loc_danh_muc_khong_loi_may_chu(api, slug):
+        """Lọc category không được trả lỗi máy chủ."""
+        res = api.get(f"/books?category={slug}")
+&gt;       assert res.status_code == 200, res.text
+E       AssertionError: {"success":false,"message":"Lỗi máy chủ"}
+E       assert 500 == 200
+E        +  where 500 = &lt;Response [500]&gt;.status_code
+
+tests\test_api.py:60: AssertionError</failure></testcase><testcase classname="tests.test_api" name="test_tc_api_08_loc_danh_muc_khong_loi_may_chu[fantasy]" time="0.088"><properties><property name="ma_tc" value="TC_API_08" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-17" /><property name="uu_tien" value="Cao" /></properties><failure message="AssertionError: {&quot;success&quot;:false,&quot;message&quot;:&quot;Lỗi máy chủ&quot;}&#10;assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">api = &lt;helpers.Api object at 0x0000011406863380&gt;, slug = 'fantasy'
+
+    @pytest.mark.parametrize("slug", ["horror", "fantasy"])
+    def test_tc_api_08_loc_danh_muc_khong_loi_may_chu(api, slug):
+        """Lọc category không được trả lỗi máy chủ."""
+        res = api.get(f"/books?category={slug}")
+&gt;       assert res.status_code == 200, res.text
+E       AssertionError: {"success":false,"message":"Lỗi máy chủ"}
+E       assert 500 == 200
+E        +  where 500 = &lt;Response [500]&gt;.status_code
+
+tests\test_api.py:60: AssertionError</failure></testcase><testcase classname="tests.test_api" name="test_tc_api_09_dang_nhap_sai" time="0.085"><properties><property name="ma_tc" value="TC_API_09" /><property name="kich_ban" value="KB-13" /><property name="yeu_cau" value="YC-30" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_10_dang_nhap_thieu_truong" time="0.085"><properties><property name="ma_tc" value="TC_API_10" /><property name="kich_ban" value="KB-13" /><property name="yeu_cau" value="YC-30" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_11_flash_sale_gia_hop_ly" time="0.101"><properties><property name="ma_tc" value="TC_API_11" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-07" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_api" name="test_tc_api_12_thoi_gian_phan_hoi" time="0.085"><properties><property name="ma_tc" value="TC_API_12" /><property name="kich_ban" value="KB-12" /><property name="yeu_cau" value="YC-38" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_01_mo_popup_dang_nhap" time="3.383"><properties><property name="ma_tc" value="TC_AUTH_01" /><property name="kich_ban" value="KB-10" /><property name="yeu_cau" value="YC-27" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_02_chuyen_tab_dang_ky" time="1.345"><properties><property name="ma_tc" value="TC_AUTH_02" /><property name="kich_ban" value="KB-11" /><property name="yeu_cau" value="YC-27" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_03_nut_hien_mat_khau" time="1.327"><properties><property name="ma_tc" value="TC_AUTH_03" /><property name="kich_ban" value="KB-10" /><property name="yeu_cau" value="YC-27" /><property name="uu_tien" value="Thấp" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_04_bo_trong_email_mat_khau" time="4.293"><properties><property name="ma_tc" value="TC_AUTH_04" /><property name="kich_ban" value="KB-10" /><property name="yeu_cau" value="YC-29" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_05_email_sai_dinh_dang" time="1.403"><properties><property name="ma_tc" value="TC_AUTH_05" /><property name="kich_ban" value="KB-10" /><property name="yeu_cau" value="YC-29" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_06_dang_nhap_sai_thong_tin" time="1.650"><properties><property name="ma_tc" value="TC_AUTH_06" /><property name="kich_ban" value="KB-10" /><property name="yeu_cau" value="YC-30" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_07_chong_sql_injection" time="6.667"><properties><property name="ma_tc" value="TC_AUTH_07" /><property name="kich_ban" value="KB-10" /><property name="yeu_cau" value="YC-31" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_08_dang_ky_email_sai_dinh_dang" time="1.691"><properties><property name="ma_tc" value="TC_AUTH_08" /><property name="kich_ban" value="KB-11" /><property name="yeu_cau" value="YC-32" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_09_dang_ky_mat_khau_duoi_8_ky_tu" time="4.660"><properties><property name="ma_tc" value="TC_AUTH_09" /><property name="kich_ban" value="KB-11" /><property name="yeu_cau" value="YC-32" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_10_dang_ky_bo_trong_ho_ten" time="4.632"><properties><property name="ma_tc" value="TC_AUTH_10" /><property name="kich_ban" value="KB-11" /><property name="yeu_cau" value="YC-32" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_auth" name="test_tc_auth_11_dang_nhap_thanh_cong" time="1.104"><properties><property name="ma_tc" value="TC_AUTH_11" /><property name="kich_ban" value="KB-10" /><property name="yeu_cau" value="YC-28" /><property name="uu_tien" value="Cao" /></properties><skipped type="pytest.skip" message="Chưa đặt biến môi trường TEST_EMAIL / TEST_PASSWORD">D:\testing project\kichban_tu_dong\tests\test_auth.py:131: Chưa đặt biến môi trường TEST_EMAIL / TEST_PASSWORD</skipped></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_01_thong_tin_khop_api" time="0.830"><properties><property name="ma_tc" value="TC_DETAIL_01" /><property name="kich_ban" value="KB-07" /><property name="yeu_cau" value="YC-18" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_02_sach_con_hang" time="1.047"><properties><property name="ma_tc" value="TC_DETAIL_02" /><property name="kich_ban" value="KB-07" /><property name="yeu_cau" value="YC-19" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_03_sach_het_hang" time="0.701"><properties><property name="ma_tc" value="TC_DETAIL_03" /><property name="kich_ban" value="KB-07" /><property name="yeu_cau" value="YC-19" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_04_tang_giam_so_luong" time="0.794"><properties><property name="ma_tc" value="TC_DETAIL_04" /><property name="kich_ban" value="KB-08" /><property name="yeu_cau" value="YC-20" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_05_bien_duoi_so_luong" time="0.738"><properties><property name="ma_tc" value="TC_DETAIL_05" /><property name="kich_ban" value="KB-08" /><property name="yeu_cau" value="YC-20" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_06_bien_tren_so_luong" time="1.509"><properties><property name="ma_tc" value="TC_DETAIL_06" /><property name="kich_ban" value="KB-08" /><property name="yeu_cau" value="YC-20" /><property name="uu_tien" value="Cao" /></properties><failure message="AssertionError: Tồn kho 9 nhưng chọn được 13&#10;assert 13 &lt;= 9&#10; +  where 13 = &lt;pages.book_detail_page.BookDetailPage object at 0x0000011407F0AD50&gt;.quantity">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+api = &lt;helpers.Api object at 0x0000011406863380&gt;
+
+    def test_tc_detail_06_bien_tren_so_luong(driver, base_url, api):
+        """Biên trên: bấm + quá tồn kho thì số lượng phải dừng ở tồn kho."""
+        book = min((b for b in api.all_books() if b["stock_quantity"] &gt; 0), key=lambda b: b["stock_quantity"])
+        page = BookDetailPage(driver, base_url).open_book(book["book_slug"])
+        page.press_plus(book["stock_quantity"] + 3)
+&gt;       assert page.quantity &lt;= book["stock_quantity"], \
+            f"Tồn kho {book['stock_quantity']} nhưng chọn được {page.quantity}"
+E       AssertionError: Tồn kho 9 nhưng chọn được 13
+E       assert 13 &lt;= 9
+E        +  where 13 = &lt;pages.book_detail_page.BookDetailPage object at 0x0000011407F0AD50&gt;.quantity
+
+tests\test_book_detail.py:62: AssertionError</failure></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_07_o_so_luong_chi_doc" time="0.571"><properties><property name="ma_tc" value="TC_DETAIL_07" /><property name="kich_ban" value="KB-08" /><property name="yeu_cau" value="YC-20" /><property name="uu_tien" value="Thấp" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_08_slug_khong_ton_tai" time="0.768"><properties><property name="ma_tc" value="TC_DETAIL_08" /><property name="kich_ban" value="KB-07" /><property name="yeu_cau" value="YC-21" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_09_breadcrumb_ve_trang_chu" time="0.757"><properties><property name="ma_tc" value="TC_DETAIL_09" /><property name="kich_ban" value="KB-07" /><property name="yeu_cau" value="YC-22" /><property name="uu_tien" value="Thấp" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_detail_10_moi_sach_co_gia_hop_le" time="0.107"><properties><property name="ma_tc" value="TC_DETAIL_10" /><property name="kich_ban" value="KB-07" /><property name="yeu_cau" value="YC-23" /><property name="uu_tien" value="Thấp" /></properties><failure message="AssertionError: Sách có giá không hợp lệ: [('sach-het', 0)]&#10;assert [('sach-het', 0)] == []&#10;  &#10;  Left contains one more item: ('sach-het', 0)&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     (...&#10;  &#10;  ...Full output truncated (4 lines hidden), use '-vv' to show">api = &lt;helpers.Api object at 0x0000011406863380&gt;
+
+    def test_tc_detail_10_moi_sach_co_gia_hop_le(api):
+        """Mọi sách có giá &gt; 0."""
+        invalid = [(b["book_slug"], b["price"]) for b in api.all_books() if not b["price"] &gt; 0]
+&gt;       assert invalid == [], f"Sách có giá không hợp lệ: {invalid}"
+E       AssertionError: Sách có giá không hợp lệ: [('sach-het', 0)]
+E       assert [('sach-het', 0)] == []
+E         
+E         Left contains one more item: ('sach-het', 0)
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     (...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_book_detail.py:90: AssertionError</failure></testcase><testcase classname="tests.test_book_detail" name="test_tc_cart_01_them_vao_gio_yeu_cau_dang_nhap" time="0.656"><properties><property name="ma_tc" value="TC_CART_01" /><property name="kich_ban" value="KB-09" /><property name="yeu_cau" value="YC-24" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_cart_02_mua_ngay_khong_vao_thanh_toan" time="0.646"><properties><property name="ma_tc" value="TC_CART_02" /><property name="kich_ban" value="KB-09" /><property name="yeu_cau" value="YC-25" /><property name="uu_tien" value="Cao" /></properties><failure message="AssertionError: Đã bị chuyển sang trang thanh toán dù chưa đăng nhập&#10;assert not True">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+
+    def test_tc_cart_02_mua_ngay_khong_vao_thanh_toan(driver, base_url):
+        """Chưa đăng nhập, bấm "Mua Ngay" thì báo phải đăng nhập và KHÔNG chuyển sang /checkout."""
+        page = BookDetailPage(driver, base_url).open_book("the-hobbit")
+        page.click(BookDetail.BUY_NOW)
+        assert page.accept_alert() == LOGIN_REQUIRED
+        try:
+            WebDriverWait(driver, 3).until(lambda d: "/checkout" in d.current_url)
+            moved = True
+        except TimeoutException:
+            moved = False
+&gt;       assert not moved, "Đã bị chuyển sang trang thanh toán dù chưa đăng nhập"
+E       AssertionError: Đã bị chuyển sang trang thanh toán dù chưa đăng nhập
+E       assert not True
+
+tests\test_book_detail.py:111: AssertionError</failure></testcase><testcase classname="tests.test_book_detail" name="test_tc_cart_03_gio_hang_trong" time="0.859"><properties><property name="ma_tc" value="TC_CART_03" /><property name="kich_ban" value="KB-09" /><property name="yeu_cau" value="YC-26" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_book_detail" name="test_tc_cart_04_checkout_khi_chua_dang_nhap" time="0.678"><properties><property name="ma_tc" value="TC_CART_04" /><property name="kich_ban" value="KB-09" /><property name="yeu_cau" value="YC-25" /><property name="uu_tien" value="Cao" /></properties><failure message="AssertionError: Form ĐỊA CHỈ GIAO HÀNG vẫn hiện khi chưa đăng nhập&#10;assert not True&#10; +  where True = is_visible(('xpath', &quot;//main//h2[normalize-space()='Địa chỉ giao hàng']&quot;), timeout=5)&#10; +    where is_visible = &lt;pages.base_page.BasePage object at 0x0000011407EFBD90&gt;.is_visible&#10; +    and   ('xpath', &quot;//main//h2[normalize-space()='Địa chỉ giao hàng']&quot;) = Cart.CHECKOUT_FORM">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+
+    def test_tc_cart_04_checkout_khi_chua_dang_nhap(driver, base_url):
+        """Mở thẳng /checkout khi chưa đăng nhập thì không được thấy form giao hàng."""
+        page = BasePage(driver, base_url).open("/checkout")
+&gt;       assert not page.is_visible(Cart.CHECKOUT_FORM, timeout=5), "Form ĐỊA CHỈ GIAO HÀNG vẫn hiện khi chưa đăng nhập"
+E       AssertionError: Form ĐỊA CHỈ GIAO HÀNG vẫn hiện khi chưa đăng nhập
+E       assert not True
+E        +  where True = is_visible(('xpath', "//main//h2[normalize-space()='Địa chỉ giao hàng']"), timeout=5)
+E        +    where is_visible = &lt;pages.base_page.BasePage object at 0x0000011407EFBD90&gt;.is_visible
+E        +    and   ('xpath', "//main//h2[normalize-space()='Địa chỉ giao hàng']") = Cart.CHECKOUT_FORM
+
+tests\test_book_detail.py:126: AssertionError</failure></testcase><testcase classname="tests.test_home" name="test_tc_home_01_tai_trang_dung_tieu_de" time="0.661"><properties><property name="ma_tc" value="TC_HOME_01" /><property name="kich_ban" value="KB-01" /><property name="yeu_cau" value="YC-01" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_02_header_day_du" time="0.726"><properties><property name="ma_tc" value="TC_HOME_02" /><property name="kich_ban" value="KB-01" /><property name="yeu_cau" value="YC-02" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_03_du_cac_khu_vuc" time="1.832"><properties><property name="ma_tc" value="TC_HOME_03" /><property name="kich_ban" value="KB-01" /><property name="yeu_cau" value="YC-03" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_04_top_ban_chay_khop_api" time="0.810"><properties><property name="ma_tc" value="TC_HOME_04" /><property name="kich_ban" value="KB-02" /><property name="yeu_cau" value="YC-04" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_05_bam_sach_mo_trang_chi_tiet" time="1.440"><properties><property name="ma_tc" value="TC_HOME_05" /><property name="kich_ban" value="KB-01" /><property name="yeu_cau" value="YC-05" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_06_bam_logo_ve_trang_chu" time="0.769"><properties><property name="ma_tc" value="TC_HOME_06" /><property name="kich_ban" value="KB-01" /><property name="yeu_cau" value="YC-02" /><property name="uu_tien" value="Thấp" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_07_dong_ho_flash_sale_chay" time="2.902"><properties><property name="ma_tc" value="TC_HOME_07" /><property name="kich_ban" value="KB-02" /><property name="yeu_cau" value="YC-06" /><property name="uu_tien" value="Thấp" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_08_khong_co_anh_loi" time="1.620"><properties><property name="ma_tc" value="TC_HOME_08" /><property name="kich_ban" value="KB-03" /><property name="yeu_cau" value="YC-39" /><property name="uu_tien" value="Thấp" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_09_khong_co_loi_javascript" time="0.685"><properties><property name="ma_tc" value="TC_HOME_09" /><property name="kich_ban" value="KB-03" /><property name="yeu_cau" value="YC-39" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_10_hieu_nang_duoi_5_giay" time="1.418"><properties><property name="ma_tc" value="TC_HOME_10" /><property name="kich_ban" value="KB-03" /><property name="yeu_cau" value="YC-37" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_home" name="test_tc_home_11_nhan_giam_gia_flash_sale_dung" time="0.408"><properties><property name="ma_tc" value="TC_HOME_11" /><property name="kich_ban" value="KB-02" /><property name="yeu_cau" value="YC-07" /><property name="uu_tien" value="Cao" /></properties><failure message="AssertionError: (tên sách, % ghi trên nhãn, % thực tế): [('Bạch Dạ Hành', 25, 20), ('The Murder of Roger Ackroyd', 25, 20), ('Men Without Women', 25, 20), ('Misery', 25, 20), ('Harry Potter and the Prisoner of Azkaban', 25, 20), ('Eleven Minutes', 25, 20), ('The Silmarillion', 25, 20), ('Homo Deus: A Brief History of Tomorrow', 25, 20)]&#10;assert [('Bạch Dạ Hà... 25, 20), ...] == []&#10;  &#10;  Left contains 8 more items, first extra item: ('Bạch Dạ Hành', 25, 20)&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     (...&#10;  &#10;  ...Full output truncated (40 lines hidden), use '-vv' to show">api = &lt;helpers.Api object at 0x0000011406863380&gt;
+
+    def test_tc_home_11_nhan_giam_gia_flash_sale_dung(api):
+        """Nhãn % giảm của Flash Sale lệch không quá 1% so với giá thực tế."""
+        items = api.get("/books/flash-sale").json()["data"]
+        wrong = [
+            (b["title"], b["discount"], round((1 - b["price"] / b["oldPrice"]) * 100))
+            for b in items if b["oldPrice"] &gt; 0
+            if abs(b["discount"] - round((1 - b["price"] / b["oldPrice"]) * 100)) &gt; 1
+        ]
+&gt;       assert wrong == [], f"(tên sách, % ghi trên nhãn, % thực tế): {wrong}"
+E       AssertionError: (tên sách, % ghi trên nhãn, % thực tế): [('Bạch Dạ Hành', 25, 20), ('The Murder of Roger Ackroyd', 25, 20), ('Men Without Women', 25, 20), ('Misery', 25, 20), ('Harry Potter and the Prisoner of Azkaban', 25, 20), ('Eleven Minutes', 25, 20), ('The Silmarillion', 25, 20), ('Homo Deus: A Brief History of Tomorrow', 25, 20)]
+E       assert [('Bạch Dạ Hà... 25, 20), ...] == []
+E         
+E         Left contains 8 more items, first extra item: ('Bạch Dạ Hành', 25, 20)
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     (...
+E         
+E         ...Full output truncated (40 lines hidden), use '-vv' to show
+
+tests\test_home.py:97: AssertionError</failure></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/about]" time="0.898"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/blog]" time="0.711"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/flash-sale]" time="0.814"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/gift-card]" time="0.992"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/trending]" time="0.829"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/new-arrivals]" time="0.926"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/suggestions]" time="0.796"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/policy/dieu-khoan-su-dung]" time="0.767"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/policy/chinh-sach-bao-mat]" time="0.856"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/policy/bao-mat-thanh-toan]" time="0.797"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_01_trang_tinh_co_noi_dung[/store-system]" time="0.720"><properties><property name="ma_tc" value="TC_NAV_01" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-34" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_02_trang_404" time="0.708"><properties><property name="ma_tc" value="TC_NAV_02" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-35" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_pages" name="test_tc_nav_03_link_chinh_sach_trong_popup" time="1.088"><properties><property name="ma_tc" value="TC_NAV_03" /><property name="kich_ban" value="KB-14" /><property name="yeu_cau" value="YC-33" /><property name="uu_tien" value="Thấp" /></properties><failure message="AssertionError: href = ['https://sahafa.dungcan.id.vn/#']&#10;assert (['https://sahafa.dungcan.id.vn/#'] and False)&#10; +  where False = all(&lt;generator object test_tc_nav_03_link_chinh_sach_trong_popup.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001140802D8A0&gt;)">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+
+    def test_tc_nav_03_link_chinh_sach_trong_popup(driver, base_url):
+        """Link "Điều khoản sử dụng" và "Chính sách bảo mật" trong popup đăng nhập trỏ tới trang thật."""
+        HomePage(driver, base_url).open("/").open_login_modal()
+        for loc in (AuthModal.TERMS_LINK, AuthModal.PRIVACY_LINK):
+            hrefs = [a.get_attribute("href") for a in driver.find_elements(*loc) if a.is_displayed()]
+&gt;           assert hrefs and all(not h.endswith("#") for h in hrefs), f"href = {hrefs}"
+E           AssertionError: href = ['https://sahafa.dungcan.id.vn/#']
+E           assert (['https://sahafa.dungcan.id.vn/#'] and False)
+E            +  where False = all(&lt;generator object test_tc_nav_03_link_chinh_sach_trong_popup.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001140802D8A0&gt;)
+
+tests\test_pages.py:39: AssertionError</failure></testcase><testcase classname="tests.test_responsive" name="test_tc_resp_01_khong_tran_ngang[/]" time="2.894"><properties><property name="ma_tc" value="TC_RESP_01" /><property name="kich_ban" value="KB-15" /><property name="yeu_cau" value="YC-40" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_responsive" name="test_tc_resp_01_khong_tran_ngang[/books/the-hobbit]" time="0.870"><properties><property name="ma_tc" value="TC_RESP_01" /><property name="kich_ban" value="KB-15" /><property name="yeu_cau" value="YC-40" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_responsive" name="test_tc_resp_01_khong_tran_ngang[/books?search=hobbit]" time="0.627"><properties><property name="ma_tc" value="TC_RESP_01" /><property name="kich_ban" value="KB-15" /><property name="yeu_cau" value="YC-40" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_responsive" name="test_tc_resp_01_khong_tran_ngang[/cart]" time="0.519"><properties><property name="ma_tc" value="TC_RESP_01" /><property name="kich_ban" value="KB-15" /><property name="yeu_cau" value="YC-40" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_responsive" name="test_tc_resp_02_tim_kiem_tren_dien_thoai" time="1.463"><properties><property name="ma_tc" value="TC_RESP_02" /><property name="kich_ban" value="KB-15" /><property name="yeu_cau" value="YC-40" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_search_tim_theo_ten_sach[TC_SEARCH_01]" time="1.353"><properties><property name="ma_tc" value="TC_SEARCH_01" /><property name="kich_ban" value="KB-04" /><property name="yeu_cau" value="YC-08" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_search_tim_theo_ten_sach[TC_SEARCH_04]" time="1.325"><properties><property name="ma_tc" value="TC_SEARCH_04" /><property name="kich_ban" value="KB-04" /><property name="yeu_cau" value="YC-10" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_search_tim_theo_ten_sach[TC_SEARCH_05]" time="8.955"><properties><property name="ma_tc" value="TC_SEARCH_05" /><property name="kich_ban" value="KB-04" /><property name="yeu_cau" value="YC-11" /><property name="uu_tien" value="Trung bình" /></properties><failure message="AssertionError: Không thấy 'The Hobbit' khi tìm '   hobbit   '&#10;assert False&#10; +  where False = found_title(&lt;pages.home_page.HomePage object at 0x000001140805AED0&gt;, 'The Hobbit')">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+row = {'ma_tc': 'TC_SEARCH_05', 'mo_ta': 'Khoảng trắng thừa đầu và cuối', 'tu_khoa': '   hobbit   ', 'sach_mong_doi': 'The Hobbit'}
+
+    @pytest.mark.parametrize("row", SEARCH_CASES, ids=[r["ma_tc"] for r in SEARCH_CASES])
+    def test_tc_search_tim_theo_ten_sach(driver, base_url, row):
+        """TC_SEARCH_01/04/05/06 – nhập từ khóa, nhấn Enter, kết quả có đúng sách mong đợi."""
+        page = HomePage(driver, base_url).open("/")
+        page.search(row["tu_khoa"])
+        page.wait_url_matches(r"/books\?search=")
+&gt;       assert found_title(page, row["sach_mong_doi"]), f"Không thấy '{row['sach_mong_doi']}' khi tìm '{row['tu_khoa']}'"
+E       AssertionError: Không thấy 'The Hobbit' khi tìm '   hobbit   '
+E       assert False
+E        +  where False = found_title(&lt;pages.home_page.HomePage object at 0x000001140805AED0&gt;, 'The Hobbit')
+
+tests\test_search.py:22: AssertionError</failure></testcase><testcase classname="tests.test_search" name="test_tc_search_tim_theo_ten_sach[TC_SEARCH_06]" time="0.910"><properties><property name="ma_tc" value="TC_SEARCH_06" /><property name="kich_ban" value="KB-04" /><property name="yeu_cau" value="YC-10" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_search_02_tim_bang_nut_kinh_lup" time="0.888"><properties><property name="ma_tc" value="TC_SEARCH_02" /><property name="kich_ban" value="KB-04" /><property name="yeu_cau" value="YC-08" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_search_03_tim_theo_tac_gia" time="0.885"><properties><property name="ma_tc" value="TC_SEARCH_03" /><property name="kich_ban" value="KB-04" /><property name="yeu_cau" value="YC-09" /><property name="uu_tien" value="Cao" /></properties><failure message="AssertionError: Không tìm được sách nào theo tên tác giả&#10;assert 'Tìm thấy 0' not in 'Tìm thấy 0 ...sách phù hợp'&#10;  &#10;  'Tìm thấy 0' is contained here:&#10;    Tìm thấy 0 cuốn sách phù hợp&#10;  ? ++++++++++">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+
+    def test_tc_search_03_tim_theo_tac_gia(driver, base_url):
+        """Tìm "Tolkien" ra ít nhất 1 sách và mọi kết quả đều của Tolkien."""
+        page = HomePage(driver, base_url).open("/")
+        page.search("Tolkien")
+        page.wait_text(SearchResult.COUNT_TEXT, "Tìm thấy")
+&gt;       assert "Tìm thấy 0" not in page.text_of(SearchResult.COUNT_TEXT), "Không tìm được sách nào theo tên tác giả"
+E       AssertionError: Không tìm được sách nào theo tên tác giả
+E       assert 'Tìm thấy 0' not in 'Tìm thấy 0 ...sách phù hợp'
+E         
+E         'Tìm thấy 0' is contained here:
+E           Tìm thấy 0 cuốn sách phù hợp
+E         ? ++++++++++
+
+tests\test_search.py:38: AssertionError</failure></testcase><testcase classname="tests.test_search" name="test_tc_search_07_tu_khoa_khong_ton_tai" time="1.447"><properties><property name="ma_tc" value="TC_SEARCH_07" /><property name="kich_ban" value="KB-05" /><property name="yeu_cau" value="YC-12" /><property name="uu_tien" value="Trung bình" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_search_08_tu_khoa_rong" time="0.748"><properties><property name="ma_tc" value="TC_SEARCH_08" /><property name="kich_ban" value="KB-05" /><property name="yeu_cau" value="YC-13" /><property name="uu_tien" value="Thấp" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_search_09_chong_xss" time="2.904"><properties><property name="ma_tc" value="TC_SEARCH_09" /><property name="kich_ban" value="KB-05" /><property name="yeu_cau" value="YC-15" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_search_10_goi_y_khi_dang_go" time="1.337"><properties><property name="ma_tc" value="TC_SEARCH_10" /><property name="kich_ban" value="KB-04" /><property name="yeu_cau" value="YC-14" /><property name="uu_tien" value="Thấp" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_search_11_ky_tu_dac_biet" time="0.863"><properties><property name="ma_tc" value="TC_SEARCH_11" /><property name="kich_ban" value="KB-05" /><property name="yeu_cau" value="YC-15" /><property name="uu_tien" value="Cao" /></properties></testcase><testcase classname="tests.test_search" name="test_tc_filter_01_loc_theo_danh_muc[horror]" time="0.691"><properties><property name="ma_tc" value="TC_FILTER_01" /><property name="kich_ban" value="KB-06" /><property name="yeu_cau" value="YC-16" /><property name="uu_tien" value="Cao" /></properties><failure message="assert 'Tìm thấy 4 cuốn sách' in 'Tìm thấy 0 cuốn sách phù hợp'&#10; +  where 'Tìm thấy 0 cuốn sách phù hợp' = text_of(('xpath', &quot;//main//*[starts-with(normalize-space(),'Tìm thấy')]&quot;))&#10; +    where text_of = &lt;pages.home_page.HomePage object at 0x000001140805B9B0&gt;.text_of&#10; +    and   ('xpath', &quot;//main//*[starts-with(normalize-space(),'Tìm thấy')]&quot;) = SearchResult.COUNT_TEXT">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+api = &lt;helpers.Api object at 0x0000011406863380&gt;, slug = 'horror'
+
+    @pytest.mark.parametrize("slug", ["horror", "fantasy", "mystery"])
+    def test_tc_filter_01_loc_theo_danh_muc(driver, base_url, api, slug):
+        """Mở /books?category=&lt;slug&gt; hiện đúng số sách của danh mục (số đếm lấy từ API)."""
+        expected = [b for b in api.all_books() if (b.get("Genre") or {}).get("genre_slug") == slug]
+        if not expected:
+            pytest.skip(f"Không có sách thuộc danh mục {slug}")
+        page = HomePage(driver, base_url).open(f"/books?category={slug}")
+        page.wait_text(SearchResult.COUNT_TEXT, "Tìm thấy")
+&gt;       assert f"Tìm thấy {len(expected)} cuốn sách" in page.text_of(SearchResult.COUNT_TEXT)
+E       assert 'Tìm thấy 4 cuốn sách' in 'Tìm thấy 0 cuốn sách phù hợp'
+E        +  where 'Tìm thấy 0 cuốn sách phù hợp' = text_of(('xpath', "//main//*[starts-with(normalize-space(),'Tìm thấy')]"))
+E        +    where text_of = &lt;pages.home_page.HomePage object at 0x000001140805B9B0&gt;.text_of
+E        +    and   ('xpath', "//main//*[starts-with(normalize-space(),'Tìm thấy')]") = SearchResult.COUNT_TEXT
+
+tests\test_search.py:93: AssertionError</failure></testcase><testcase classname="tests.test_search" name="test_tc_filter_01_loc_theo_danh_muc[fantasy]" time="0.678"><properties><property name="ma_tc" value="TC_FILTER_01" /><property name="kich_ban" value="KB-06" /><property name="yeu_cau" value="YC-16" /><property name="uu_tien" value="Cao" /></properties><failure message="assert 'Tìm thấy 8 cuốn sách' in 'Tìm thấy 0 cuốn sách phù hợp'&#10; +  where 'Tìm thấy 0 cuốn sách phù hợp' = text_of(('xpath', &quot;//main//*[starts-with(normalize-space(),'Tìm thấy')]&quot;))&#10; +    where text_of = &lt;pages.home_page.HomePage object at 0x00000114080598B0&gt;.text_of&#10; +    and   ('xpath', &quot;//main//*[starts-with(normalize-space(),'Tìm thấy')]&quot;) = SearchResult.COUNT_TEXT">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+api = &lt;helpers.Api object at 0x0000011406863380&gt;, slug = 'fantasy'
+
+    @pytest.mark.parametrize("slug", ["horror", "fantasy", "mystery"])
+    def test_tc_filter_01_loc_theo_danh_muc(driver, base_url, api, slug):
+        """Mở /books?category=&lt;slug&gt; hiện đúng số sách của danh mục (số đếm lấy từ API)."""
+        expected = [b for b in api.all_books() if (b.get("Genre") or {}).get("genre_slug") == slug]
+        if not expected:
+            pytest.skip(f"Không có sách thuộc danh mục {slug}")
+        page = HomePage(driver, base_url).open(f"/books?category={slug}")
+        page.wait_text(SearchResult.COUNT_TEXT, "Tìm thấy")
+&gt;       assert f"Tìm thấy {len(expected)} cuốn sách" in page.text_of(SearchResult.COUNT_TEXT)
+E       assert 'Tìm thấy 8 cuốn sách' in 'Tìm thấy 0 cuốn sách phù hợp'
+E        +  where 'Tìm thấy 0 cuốn sách phù hợp' = text_of(('xpath', "//main//*[starts-with(normalize-space(),'Tìm thấy')]"))
+E        +    where text_of = &lt;pages.home_page.HomePage object at 0x00000114080598B0&gt;.text_of
+E        +    and   ('xpath', "//main//*[starts-with(normalize-space(),'Tìm thấy')]") = SearchResult.COUNT_TEXT
+
+tests\test_search.py:93: AssertionError</failure></testcase><testcase classname="tests.test_search" name="test_tc_filter_01_loc_theo_danh_muc[mystery]" time="0.708"><properties><property name="ma_tc" value="TC_FILTER_01" /><property name="kich_ban" value="KB-06" /><property name="yeu_cau" value="YC-16" /><property name="uu_tien" value="Cao" /></properties><failure message="assert 'Tìm thấy 4 cuốn sách' in 'Tìm thấy 0 cuốn sách phù hợp'&#10; +  where 'Tìm thấy 0 cuốn sách phù hợp' = text_of(('xpath', &quot;//main//*[starts-with(normalize-space(),'Tìm thấy')]&quot;))&#10; +    where text_of = &lt;pages.home_page.HomePage object at 0x0000011408053350&gt;.text_of&#10; +    and   ('xpath', &quot;//main//*[starts-with(normalize-space(),'Tìm thấy')]&quot;) = SearchResult.COUNT_TEXT">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+api = &lt;helpers.Api object at 0x0000011406863380&gt;, slug = 'mystery'
+
+    @pytest.mark.parametrize("slug", ["horror", "fantasy", "mystery"])
+    def test_tc_filter_01_loc_theo_danh_muc(driver, base_url, api, slug):
+        """Mở /books?category=&lt;slug&gt; hiện đúng số sách của danh mục (số đếm lấy từ API)."""
+        expected = [b for b in api.all_books() if (b.get("Genre") or {}).get("genre_slug") == slug]
+        if not expected:
+            pytest.skip(f"Không có sách thuộc danh mục {slug}")
+        page = HomePage(driver, base_url).open(f"/books?category={slug}")
+        page.wait_text(SearchResult.COUNT_TEXT, "Tìm thấy")
+&gt;       assert f"Tìm thấy {len(expected)} cuốn sách" in page.text_of(SearchResult.COUNT_TEXT)
+E       assert 'Tìm thấy 4 cuốn sách' in 'Tìm thấy 0 cuốn sách phù hợp'
+E        +  where 'Tìm thấy 0 cuốn sách phù hợp' = text_of(('xpath', "//main//*[starts-with(normalize-space(),'Tìm thấy')]"))
+E        +    where text_of = &lt;pages.home_page.HomePage object at 0x0000011408053350&gt;.text_of
+E        +    and   ('xpath', "//main//*[starts-with(normalize-space(),'Tìm thấy')]") = SearchResult.COUNT_TEXT
+
+tests\test_search.py:93: AssertionError</failure></testcase><testcase classname="tests.test_search" name="test_tc_filter_02_bam_danh_muc_o_trang_chu" time="1.076"><properties><property name="ma_tc" value="TC_FILTER_02" /><property name="kich_ban" value="KB-06" /><property name="yeu_cau" value="YC-16" /><property name="uu_tien" value="Cao" /></properties><failure message="AssertionError: assert 'Tìm thấy 0' not in 'Tìm thấy 0 ...sách phù hợp'&#10;  &#10;  'Tìm thấy 0' is contained here:&#10;    Tìm thấy 0 cuốn sách phù hợp&#10;  ? ++++++++++">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="27ff8773bafdbf1c96665cc853da16c7")&gt;
+base_url = 'https://sahafa.dungcan.id.vn'
+
+    def test_tc_filter_02_bam_danh_muc_o_trang_chu(driver, base_url):
+        """Bấm danh mục Giả Tưởng ở trang chủ thì có ít nhất 1 sách."""
+        page = HomePage(driver, base_url).open("/")
+        page.click(Home.CATEGORY_FANTASY)
+        page.wait_url_matches(r"category=fantasy")
+        page.wait_text(SearchResult.COUNT_TEXT, "Tìm thấy")
+&gt;       assert "Tìm thấy 0" not in page.text_of(SearchResult.COUNT_TEXT)
+E       AssertionError: assert 'Tìm thấy 0' not in 'Tìm thấy 0 ...sách phù hợp'
+E         
+E         'Tìm thấy 0' is contained here:
+E           Tìm thấy 0 cuốn sách phù hợp
+E         ? ++++++++++
+
+tests\test_search.py:102: AssertionError</failure></testcase></testsuite></testsuites>

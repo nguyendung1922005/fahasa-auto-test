@@ -1,0 +1,42 @@
+Issue Id,Issue Type,Summary,Description,Priority,Parent,Labels,Assignee
+1,Epic,Giai đoạn 1 – Khởi động và đặc tả,,High,,giai_doan,
+2,Task,"Điền thông tin nhóm, nguồn hệ thống, phân công","Tiêu chí xong: Sheet 02 có bằng chứng nguồn hợp lệ của hệ thống
+Nơi nộp: sheet 02 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,1,sheet_02,
+3,Task,Viết đặc tả yêu cầu (SRS),"Tiêu chí xong: Sheet 03: tối thiểu 30 yêu cầu, ít nhất 3 yêu cầu phi chức năng có ngưỡng đo được
+Nơi nộp: sheet 03 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,1,sheet_03,
+4,Task,Lập kế hoạch kiểm thử,"Tiêu chí xong: Sheet 04 + tệp Word: đủ 15 mục, mục 12 tiêu chuẩn hoàn thành đo được
+Nơi nộp: sheet 04 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,1,sheet_04,
+5,Epic,Giai đoạn 2 – Thiết kế kiểm thử,,High,,giai_doan,
+6,Task,Viết kịch bản kiểm thử,"Tiêu chí xong: Sheet 05 phủ đủ các cụm chức năng đã phân công
+Nơi nộp: sheet 05 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,5,sheet_05,
+7,Task,Phân tích lớp tương đương và giá trị biên,"Tiêu chí xong: Sheet 06: mỗi điều kiện đầu vào quan trọng có một dòng
+Nơi nộp: sheet 06 trong INT1401_Nhom08_HoSoKiemThu.xlsx",Medium,5,sheet_06,
+8,Task,Viết ca kiểm thử hộp đen,"Tiêu chí xong: Sheet 07 phần A: tối thiểu 60 ca, đủ tiền điều kiện, bước, kết quả mong đợi. Đưa ca lên Jira (02_ca_kiem_thu.csv)
+Nơi nộp: sheet 07 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,5,sheet_07,
+9,Task,Viết ca kiểm thử hộp trắng và đo độ phủ,"Tiêu chí xong: Sheet 07 phần B: đủ số hàm được giao, có V(G) và số đo độ phủ thật
+Nơi nộp: sheet 07 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,5,sheet_07,
+10,Task,Chuẩn bị dữ liệu kiểm thử,"Tiêu chí xong: Sheet 08: mọi bộ dữ liệu tái tạo được, dữ liệu cá nhân đã ẩn danh
+Nơi nộp: sheet 08 trong INT1401_Nhom08_HoSoKiemThu.xlsx",Medium,5,sheet_08,
+11,Task,Viết thủ tục kiểm thử,"Tiêu chí xong: Sheet 09: thứ tự chạy rõ, có bước dọn dữ liệu
+Nơi nộp: sheet 09 trong INT1401_Nhom08_HoSoKiemThu.xlsx",Medium,5,sheet_09,
+12,Epic,Giai đoạn 3 – Tự động hoá,,High,,giai_doan,
+13,Task,"Dựng khung Selenium + pytest (Page Object, conftest)","Tiêu chí xong: Thư mục kichban_tu_dong/ chạy được bằng lệnh pytest
+Nơi nộp: sheet 13 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,12,sheet_13,
+14,Task,Tự động hoá KBA-01..KBA-07,"Tiêu chí xong: Mỗi KBA có test, gắn mã TC; ghi lệnh chạy ở sheet 13
+Nơi nộp: sheet 13 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,12,sheet_13,
+15,Epic,Giai đoạn 4 – Chạy kiểm thử và báo lỗi,,High,,giai_doan,
+16,Task,Chạy lượt 1 và ghi sổ kết quả,"Tiêu chí xong: Sheet 10 có lượt 1; kết quả đưa lên Jira (Test Execution hoặc cập nhật trạng thái ca)
+Nơi nộp: sheet 10 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,15,sheet_10,
+17,Task,Ghi báo cáo lỗi lên Jira,"Tiêu chí xong: Mỗi lỗi là một Bug trên Jira, trỏ về mã YC, có ảnh bằng chứng; đồng bộ sheet 11
+Nơi nộp: sheet 11 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,15,sheet_11,
+18,Task,Chạy lượt xác nhận lại (re-test) sau khi lỗi được sửa,"Tiêu chí xong: Sheet 10 có lượt 2 sau khi lỗi được sửa; đóng hoặc mở lại Bug trên Jira
+Nơi nộp: sheet 10 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,15,sheet_10,
+19,Epic,Giai đoạn 5 – Tổng kết và nộp bài,,High,,giai_doan,
+20,Task,Đánh giá rủi ro và 16 chỉ số,"Tiêu chí xong: Sheet 12: đủ 16 chỉ số, mỗi chỉ số có nhận xét (lấy số liệu từ dashboard Jira)
+Nơi nộp: sheet 12 trong INT1401_Nhom08_HoSoKiemThu.xlsx",Medium,19,sheet_12,
+21,Task,Hoàn thiện ma trận truy vết,"Tiêu chí xong: Sheet 14: mỗi mã YC có đúng một dòng
+Nơi nộp: sheet 14 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,19,sheet_14,
+22,Task,Viết báo cáo tổng kết,"Tiêu chí xong: Sheet 15 + tệp Word: đủ 13 mục, mục 5 và mục 8 không bỏ trống. Chèn ảnh báo cáo Jira
+Nơi nộp: sheet 15 trong INT1401_Nhom08_HoSoKiemThu.xlsx",High,19,sheet_15,
+23,Task,Gom bằng chứng và nén bài nộp,"Tiêu chí xong: Ảnh đặt tên theo mã TC/mã lỗi; nén INT1401_Nhom08.zip
+Nơi nộp: sheet 16 trong INT1401_Nhom08_HoSoKiemThu.xlsx",Medium,19,sheet_16,

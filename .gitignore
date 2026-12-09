@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+kichban_tu_dong/bao_cao/console_lan*.txt
+kichban_tu_dong/bao_cao/dang_chay/

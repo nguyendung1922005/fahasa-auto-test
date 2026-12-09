@@ -1,0 +1,1171 @@
+Issue Type,Summary,Description,Priority,Labels,Labels,Labels,Labels,Labels,Labels
+Task,[TC_HOME_01] Trang chủ tải thành công với đúng tiêu đề,"*Mã TC:* TC_HOME_01 | *Kịch bản:* KB-01 | *Yêu cầu:* YC-01 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng
+
+h3. Dữ liệu đầu vào
+URL: /
+
+h3. Các bước
+1. Mở trang chủ
+2. Đọc tiêu đề tab
+
+h3. Kết quả mong đợi
+Trang tải xong, tiêu đề tab là ""SAHAFA - BOOK STORE""
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_HOME_01,KB-01,YC-01,tu_dong,
+Task,"[TC_HOME_02] Header hiển thị logo, ô tìm kiếm, giỏ hàng","*Mã TC:* TC_HOME_02 | *Kịch bản:* KB-01 | *Yêu cầu:* YC-02 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Quan sát header
+
+h3. Kết quả mong đợi
+Logo Sahafa, ô tìm kiếm (nhập được) và icon giỏ hàng đều hiển thị
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_HOME_02,KB-01,YC-02,tu_dong,
+Task,[TC_HOME_03] Hiển thị đủ các khu vực nội dung chính,"*Mã TC:* TC_HOME_03 | *Kịch bản:* KB-01 | *Yêu cầu:* YC-03 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Cuộn hết trang chủ
+2. Kiểm tra các tiêu đề khu vực
+
+h3. Kết quả mong đợi
+Có đủ: Top Bán Chạy Nhất, Flash Sale (Kết thúc trong), Danh mục sách, Xu hướng mua sắm, Sách mới tuyển chọn, Gợi ý cho bạn
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_HOME_03,KB-01,YC-03,tu_dong,
+Task,"[TC_HOME_04] ""Top Bán Chạy Nhất"" khớp dữ liệu API","*Mã TC:* TC_HOME_04 | *Kịch bản:* KB-02 | *Yêu cầu:* YC-04 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+API: /api/books?sort=total_sold&order=DESC&limit=4
+
+h3. Các bước
+1. Gọi API lấy 4 sách bán chạy nhất
+2. Đọc 4 sách ở khu Top Bán Chạy
+
+h3. Kết quả mong đợi
+4 sách trên giao diện trùng với 4 sách API trả về (sắp xếp theo lượt bán giảm dần)
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_HOME_04,KB-02,YC-04,tu_dong,
+Task,[TC_HOME_05] Click sách ở trang chủ mở trang chi tiết,"*Mã TC:* TC_HOME_05 | *Kịch bản:* KB-01 | *Yêu cầu:* YC-05 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Sách bán chạy nhất (lấy từ API /api/books?sort=total_sold)
+
+h3. Các bước
+1. Click thẻ sách đó ở khu Top Bán Chạy
+
+h3. Kết quả mong đợi
+Chuyển sang trang /books/..., tiêu đề h1 đúng tên sách đã click
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_HOME_05,KB-01,YC-05,tu_dong,
+Task,[TC_HOME_06] Click logo quay về trang chủ,"*Mã TC:* TC_HOME_06 | *Kịch bản:* KB-01 | *Yêu cầu:* YC-02 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đang ở trang /books/the-hobbit
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Click logo Sahafa
+
+h3. Kết quả mong đợi
+Quay về URL /
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_HOME_06,KB-01,YC-02,tu_dong,
+Task,[TC_HOME_07] Đồng hồ đếm ngược Flash Sale chạy,"*Mã TC:* TC_HOME_07 | *Kịch bản:* KB-02 | *Yêu cầu:* YC-06 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Đọc giá trị đồng hồ
+2. Chờ 2,5 giây
+3. Đọc lại
+
+h3. Kết quả mong đợi
+Giá trị đồng hồ thay đổi (đang đếm ngược)
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_HOME_07,KB-02,YC-06,tu_dong,
+Task,[TC_HOME_08] Không có ảnh bị lỗi trên trang chủ,"*Mã TC:* TC_HOME_08 | *Kịch bản:* KB-03 | *Yêu cầu:* YC-39 | *Phân tích:* —
+*Loại ca:* Phi chức năng | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Cuộn hết trang để tải ảnh
+2. Kiểm tra mọi thẻ img
+
+h3. Kết quả mong đợi
+Không có ảnh nào tải lỗi (naturalWidth = 0)
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_HOME_08,KB-03,YC-39,tu_dong,
+Task,[TC_HOME_09] Không có lỗi JavaScript khi tải trang chủ,"*Mã TC:* TC_HOME_09 | *Kịch bản:* KB-03 | *Yêu cầu:* YC-39 | *Phân tích:* —
+*Loại ca:* Phi chức năng | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Tải lại trang
+2. Thu thập console error và lỗi JS
+
+h3. Kết quả mong đợi
+Không có lỗi console / lỗi JS chưa bắt
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_HOME_09,KB-03,YC-39,tu_dong,
+Task,[TC_HOME_10] Hiệu năng: trang chủ DOMContentLoaded dưới 5 giây,"*Mã TC:* TC_HOME_10 | *Kịch bản:* KB-03 | *Yêu cầu:* YC-37 | *Phân tích:* PT-13
+*Loại ca:* Phi chức năng | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Ngưỡng: 5000 ms
+
+h3. Các bước
+1. Mở trang chủ
+2. Đọc Navigation Timing
+
+h3. Kết quả mong đợi
+DOMContentLoaded < 5000 ms
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_HOME_10,KB-03,YC-37,tu_dong,
+Task,[TC_HOME_11] Nhãn % giảm giá Flash Sale khớp giá thực tế,"*Mã TC:* TC_HOME_11 | *Kịch bản:* KB-02 | *Yêu cầu:* YC-07 | *Phân tích:* PT-05
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+API: /api/books/flash-sale
+
+h3. Các bước
+1. Lấy danh sách flash sale
+2. Tính % giảm = 1 - giá bán / giá gốc
+3. So với nhãn discount
+
+h3. Kết quả mong đợi
+Nhãn % lệch không quá 1% so với % giảm thực tế
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_HOME_11,KB-02,YC-07,tu_dong,
+Task,"[TC_SEARCH_01] Tìm theo tên sách, nhấn Enter","*Mã TC:* TC_SEARCH_01 | *Kịch bản:* KB-04 | *Yêu cầu:* YC-08 | *Phân tích:* PT-01
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: hobbit
+
+h3. Các bước
+1. Nhập ""hobbit"" vào ô tìm kiếm
+2. Nhấn Enter
+
+h3. Kết quả mong đợi
+URL /books?search=hobbit, ""Tìm thấy 1 cuốn sách"", hiện The Hobbit
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_SEARCH_01,KB-04,YC-08,tu_dong,
+Task,[TC_SEARCH_02] Tìm bằng nút kính lúp,"*Mã TC:* TC_SEARCH_02 | *Kịch bản:* KB-04 | *Yêu cầu:* YC-08 | *Phân tích:* PT-01
+*Loại ca:* Luồng thay thế | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: Sapiens
+
+h3. Các bước
+1. Nhập ""Sapiens""
+2. Bấm nút kính lúp
+
+h3. Kết quả mong đợi
+Hiện sách Sapiens
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_SEARCH_02,KB-04,YC-08,tu_dong,
+Task,[TC_SEARCH_03] Tìm theo tên tác giả,"*Mã TC:* TC_SEARCH_03 | *Kịch bản:* KB-04 | *Yêu cầu:* YC-09 | *Phân tích:* PT-01
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: Tolkien
+
+h3. Các bước
+1. Nhập ""Tolkien""
+2. Nhấn Enter
+
+h3. Kết quả mong đợi
+Tìm thấy ≥ 1 sách, mọi kết quả có tác giả Tolkien (placeholder ghi ""Tìm kiếm sách, tác giả..."")
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_SEARCH_03,KB-04,YC-09,tu_dong,
+Task,[TC_SEARCH_04] Tìm kiếm không phân biệt hoa thường,"*Mã TC:* TC_SEARCH_04 | *Kịch bản:* KB-04 | *Yêu cầu:* YC-10 | *Phân tích:* PT-01
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: HoBBiT
+
+h3. Các bước
+1. Nhập ""HoBBiT""
+2. Nhấn Enter
+
+h3. Kết quả mong đợi
+Hiện The Hobbit
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_SEARCH_04,KB-04,YC-10,tu_dong,
+Task,[TC_SEARCH_05] Tự loại bỏ khoảng trắng thừa đầu/cuối,"*Mã TC:* TC_SEARCH_05 | *Kịch bản:* KB-04 | *Yêu cầu:* YC-11 | *Phân tích:* PT-01
+*Loại ca:* Biên | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: ""   hobbit   ""
+
+h3. Các bước
+1. Nhập từ khóa có 3 khoảng trắng hai đầu
+2. Nhấn Enter
+
+h3. Kết quả mong đợi
+Hiện The Hobbit như khi nhập ""hobbit""
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_SEARCH_05,KB-04,YC-11,tu_dong,
+Task,[TC_SEARCH_06] Tìm kiếm tiếng Việt có dấu,"*Mã TC:* TC_SEARCH_06 | *Kịch bản:* KB-04 | *Yêu cầu:* YC-10 | *Phân tích:* PT-01
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: Bạch Dạ Hành
+
+h3. Các bước
+1. Nhập ""Bạch Dạ Hành""
+2. Nhấn Enter
+
+h3. Kết quả mong đợi
+Hiện sách Bạch Dạ Hành
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_SEARCH_06,KB-04,YC-10,tu_dong,
+Task,[TC_SEARCH_07] Từ khóa không tồn tại hiển thị thông báo,"*Mã TC:* TC_SEARCH_07 | *Kịch bản:* KB-05 | *Yêu cầu:* YC-12 | *Phân tích:* PT-01
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: zzqqxxkhongtontai
+
+h3. Các bước
+1. Nhập từ khóa
+2. Nhấn Enter
+3. Bấm ""Về trang chủ""
+
+h3. Kết quả mong đợi
+Hiện ""Tìm thấy 0 cuốn sách"" và ""Không tìm thấy sách hoặc tác giả nào phù hợp.""; nút Về trang chủ quay về /
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_SEARCH_07,KB-05,YC-12,tu_dong,
+Task,[TC_SEARCH_08] Từ khóa rỗng không thực hiện tìm kiếm,"*Mã TC:* TC_SEARCH_08 | *Kịch bản:* KB-05 | *Yêu cầu:* YC-13 | *Phân tích:* PT-01
+*Loại ca:* Biên | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: rỗng
+
+h3. Các bước
+1. Để trống ô tìm kiếm
+2. Nhấn Enter
+
+h3. Kết quả mong đợi
+Không chuyển sang trang kết quả tìm kiếm
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_SEARCH_08,KB-05,YC-13,tu_dong,
+Task,[TC_SEARCH_09] Chống XSS qua ô tìm kiếm,"*Mã TC:* TC_SEARCH_09 | *Kịch bản:* KB-05 | *Yêu cầu:* YC-15 | *Phân tích:* PT-01
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: <img src=x onerror=alert(1)>
+
+h3. Các bước
+1. Nhập chuỗi XSS
+2. Nhấn Enter
+3. Theo dõi hộp thoại alert
+
+h3. Kết quả mong đợi
+Không có alert nào; chuỗi được hiển thị nguyên văn dưới dạng chữ
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_SEARCH_09,KB-05,YC-15,tu_dong,
+Task,[TC_SEARCH_10] Gợi ý hiển thị khi đang gõ,"*Mã TC:* TC_SEARCH_10 | *Kịch bản:* KB-04 | *Yêu cầu:* YC-14 | *Phân tích:* PT-01
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Gõ từng ký tự: hob
+
+h3. Các bước
+1. Gõ ""hob"" vào ô tìm kiếm (không nhấn Enter)
+
+h3. Kết quả mong đợi
+Danh sách gợi ý dưới ô tìm kiếm có The Hobbit
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_SEARCH_10,KB-04,YC-14,tu_dong,
+Task,[TC_SEARCH_11] Ký tự đặc biệt / SQL không làm lỗi trang,"*Mã TC:* TC_SEARCH_11 | *Kịch bản:* KB-05 | *Yêu cầu:* YC-15 | *Phân tích:* PT-01
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: ' OR 1=1 -- %_&
+
+h3. Các bước
+1. Nhập chuỗi
+2. Nhấn Enter
+
+h3. Kết quả mong đợi
+Trang kết quả hiển thị bình thường, không có ""Lỗi máy chủ""
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_SEARCH_11,KB-05,YC-15,tu_dong,
+Task,[TC_FILTER_01] Lọc theo danh mục hiển thị đúng số sách,"*Mã TC:* TC_FILTER_01 | *Kịch bản:* KB-06 | *Yêu cầu:* YC-16 | *Phân tích:* PT-02
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+category = horror, fantasy, mystery; số sách mong đợi lấy từ /api/books
+
+h3. Các bước
+1. Đếm số sách mỗi danh mục qua API
+2. Mở /books?category=<slug>
+
+h3. Kết quả mong đợi
+Trang hiện ""Tìm thấy N cuốn sách"" với N = số sách của danh mục
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_FILTER_01,KB-06,YC-16,tu_dong,
+Task,[TC_FILTER_02] Click danh mục ở trang chủ mở danh sách sách,"*Mã TC:* TC_FILTER_02 | *Kịch bản:* KB-06 | *Yêu cầu:* YC-16 | *Phân tích:* PT-02
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Danh mục: Giả Tưởng (fantasy)
+
+h3. Các bước
+1. Click danh mục Giả Tưởng ở khu Danh mục sách
+
+h3. Kết quả mong đợi
+URL có category=fantasy và có ít nhất 1 sách
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_FILTER_02,KB-06,YC-16,tu_dong,
+Task,[TC_DETAIL_01] Thông tin sách khớp dữ liệu API,"*Mã TC:* TC_DETAIL_01 | *Kịch bản:* KB-07 | *Yêu cầu:* YC-18 | *Phân tích:* PT-04
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Sách: the-hobbit
+
+h3. Các bước
+1. Gọi /api/books/the-hobbit
+2. Mở /books/the-hobbit
+3. So tên, giá, tác giả, NXB, mô tả, đã bán
+
+h3. Kết quả mong đợi
+Mọi thông tin trên trang khớp với API
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_DETAIL_01,KB-07,YC-18,tu_dong,
+Task,"[TC_DETAIL_02] Sách còn hàng: hiện ""Còn hàng"", nút mua bấm được","*Mã TC:* TC_DETAIL_02 | *Kịch bản:* KB-07 | *Yêu cầu:* YC-19 | *Phân tích:* PT-04
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Sách: the-hobbit
+
+h3. Các bước
+1. Mở /books/the-hobbit
+
+h3. Kết quả mong đợi
+Hiện ""Còn hàng""; nút Thêm vào giỏ và Mua Ngay bật
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_DETAIL_02,KB-07,YC-19,tu_dong,
+Task,"[TC_DETAIL_03] Sách hết hàng: hiện ""Hết hàng"", khóa nút mua","*Mã TC:* TC_DETAIL_03 | *Kịch bản:* KB-07 | *Yêu cầu:* YC-19 | *Phân tích:* PT-04
+*Loại ca:* Chuyển trạng thái | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Sách: sach-het
+
+h3. Các bước
+1. Mở /books/sach-het
+
+h3. Kết quả mong đợi
+Hiện ""Hết hàng""; nút Thêm vào giỏ và Mua Ngay bị khóa
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_DETAIL_03,KB-07,YC-19,tu_dong,
+Task,[TC_DETAIL_04] Nút + / - thay đổi số lượng,"*Mã TC:* TC_DETAIL_04 | *Kịch bản:* KB-08 | *Yêu cầu:* YC-20 | *Phân tích:* PT-03
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Sách: the-hobbit
+
+h3. Các bước
+1. Bấm + hai lần
+2. Bấm - một lần
+
+h3. Kết quả mong đợi
+Số lượng 1 → 3 → 2
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_DETAIL_04,KB-08,YC-20,tu_dong,
+Task,[TC_DETAIL_05] Biên dưới: số lượng không nhỏ hơn 1,"*Mã TC:* TC_DETAIL_05 | *Kịch bản:* KB-08 | *Yêu cầu:* YC-20 | *Phân tích:* PT-03
+*Loại ca:* Biên | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Số lượng ban đầu = 1
+
+h3. Các bước
+1. Bấm - hai lần
+
+h3. Kết quả mong đợi
+Số lượng vẫn là 1
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_DETAIL_05,KB-08,YC-20,tu_dong,
+Task,[TC_DETAIL_06] Biên trên: số lượng không vượt tồn kho,"*Mã TC:* TC_DETAIL_06 | *Kịch bản:* KB-08 | *Yêu cầu:* YC-20 | *Phân tích:* PT-03
+*Loại ca:* Biên | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Sách có tồn kho nhỏ nhất (lấy từ API, lúc chạy là 9)
+
+h3. Các bước
+1. Mở sách
+2. Bấm + (tồn kho + 3) lần
+
+h3. Kết quả mong đợi
+Số lượng dừng ở tồn kho
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_DETAIL_06,KB-08,YC-20,tu_dong,
+Task,[TC_DETAIL_07] Ô số lượng không cho nhập tay,"*Mã TC:* TC_DETAIL_07 | *Kịch bản:* KB-08 | *Yêu cầu:* YC-20 | *Phân tích:* PT-03
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Sách: the-hobbit
+
+h3. Các bước
+1. Thử nhập vào ô số lượng
+
+h3. Kết quả mong đợi
+Ô số lượng readonly
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_DETAIL_07,KB-08,YC-20,tu_dong,
+Task,[TC_DETAIL_08] Slug không tồn tại hiển thị thông báo,"*Mã TC:* TC_DETAIL_08 | *Kịch bản:* KB-07 | *Yêu cầu:* YC-21 | *Phân tích:* PT-04
+*Loại ca:* Ngoại lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+URL: /books/khong-ton-tai-abc123
+
+h3. Các bước
+1. Mở URL
+2. Bấm ""Quay lại trang chủ""
+
+h3. Kết quả mong đợi
+Hiện ""Không tìm thấy sách này.""; nút quay về /
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_DETAIL_08,KB-07,YC-21,tu_dong,
+Task,"[TC_DETAIL_09] Breadcrumb ""Trang chủ"" quay về trang chủ","*Mã TC:* TC_DETAIL_09 | *Kịch bản:* KB-07 | *Yêu cầu:* YC-22 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Đang ở /books/the-hobbit
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Click ""Trang chủ"" trên breadcrumb
+
+h3. Kết quả mong đợi
+Quay về URL /
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_DETAIL_09,KB-07,YC-22,tu_dong,
+Task,[TC_DETAIL_10] Mọi sách có giá bán hợp lệ (> 0),"*Mã TC:* TC_DETAIL_10 | *Kịch bản:* KB-07 | *Yêu cầu:* YC-23 | *Phân tích:* PT-05
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+Toàn bộ sách từ /api/books?limit=1000
+
+h3. Các bước
+1. Lấy toàn bộ sách
+2. Kiểm tra giá từng sách
+
+h3. Kết quả mong đợi
+Mọi sách có giá > 0
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_DETAIL_10,KB-07,YC-23,tu_dong,
+Task,"[TC_CART_01] ""Thêm vào giỏ"" khi chưa đăng nhập yêu cầu đăng nhập","*Mã TC:* TC_CART_01 | *Kịch bản:* KB-09 | *Yêu cầu:* YC-24 | *Phân tích:* —
+*Loại ca:* Ngoại lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Sách: the-hobbit
+
+h3. Các bước
+1. Mở sách
+2. Bấm Thêm vào giỏ
+
+h3. Kết quả mong đợi
+Thông báo ""Vui lòng đăng nhập để mua sắm!"", ở lại trang sách
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_CART_01,KB-09,YC-24,tu_dong,
+Task,"[TC_CART_02] ""Mua Ngay"" khi chưa đăng nhập không vào thanh toán","*Mã TC:* TC_CART_02 | *Kịch bản:* KB-09 | *Yêu cầu:* YC-25 | *Phân tích:* —
+*Loại ca:* Ngoại lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Sách: the-hobbit
+
+h3. Các bước
+1. Mở sách
+2. Bấm Mua Ngay
+
+h3. Kết quả mong đợi
+Thông báo yêu cầu đăng nhập và KHÔNG chuyển sang /checkout
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_CART_02,KB-09,YC-25,tu_dong,
+Task,[TC_CART_03] Giỏ hàng trống khi chưa đăng nhập,"*Mã TC:* TC_CART_03 | *Kịch bản:* KB-09 | *Yêu cầu:* YC-26 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+URL: /cart
+
+h3. Các bước
+1. Mở /cart
+2. Bấm ""MUA SẮM NGAY""
+
+h3. Kết quả mong đợi
+Hiện ""Giỏ Hàng (0 sản phẩm)"", ""Giỏ hàng của bạn đang trống.""; nút chuyển khỏi /cart
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_CART_03,KB-09,YC-26,tu_dong,
+Task,[TC_CART_04] Truy cập thẳng /checkout khi chưa đăng nhập bị chặn,"*Mã TC:* TC_CART_04 | *Kịch bản:* KB-09 | *Yêu cầu:* YC-25 | *Phân tích:* —
+*Loại ca:* Ngoại lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+URL: /checkout
+
+h3. Các bước
+1. Mở thẳng /checkout
+
+h3. Kết quả mong đợi
+Không hiện form ""ĐỊA CHỈ GIAO HÀNG"" (chuyển hướng hoặc yêu cầu đăng nhập)
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_CART_04,KB-09,YC-25,tu_dong,
+Task,[TC_AUTH_01] Mở popup đăng nhập từ header,"*Mã TC:* TC_AUTH_01 | *Kịch bản:* KB-10 | *Yêu cầu:* YC-27 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Hover icon tài khoản
+2. Bấm Đăng nhập
+
+h3. Kết quả mong đợi
+Popup hiện ô Email, Mật khẩu, link Quên mật khẩu
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_AUTH_01,KB-10,YC-27,tu_dong,
+Task,[TC_AUTH_02] Chuyển sang tab Đăng ký hiển thị đủ trường,"*Mã TC:* TC_AUTH_02 | *Kịch bản:* KB-11 | *Yêu cầu:* YC-27 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập)
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Bấm tab Đăng ký
+
+h3. Kết quả mong đợi
+Hiện Họ tên, Email, Mật khẩu, nút Đăng ký
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_AUTH_02,KB-11,YC-27,tu_dong,
+Task,"[TC_AUTH_03] Nút ""Hiện"" hiển thị mật khẩu","*Mã TC:* TC_AUTH_03 | *Kịch bản:* KB-10 | *Yêu cầu:* YC-27 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập)
+
+h3. Dữ liệu đầu vào
+Mật khẩu: abc12345
+
+h3. Các bước
+1. Nhập mật khẩu
+2. Bấm ""Hiện""
+
+h3. Kết quả mong đợi
+Ô mật khẩu đổi type từ password sang text
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_AUTH_03,KB-10,YC-27,tu_dong,
+Task,[TC_AUTH_04] Bỏ trống email và mật khẩu bị chặn,"*Mã TC:* TC_AUTH_04 | *Kịch bản:* KB-10 | *Yêu cầu:* YC-29 | *Phân tích:* PT-06, PT-07
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập)
+
+h3. Dữ liệu đầu vào
+Email: rỗng, Mật khẩu: rỗng
+
+h3. Các bước
+1. Bấm Đăng nhập
+
+h3. Kết quả mong đợi
+Trình duyệt báo trường bắt buộc; không gửi request /api/auth/login
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_AUTH_04,KB-10,YC-29,tu_dong,
+Task,[TC_AUTH_05] Email sai định dạng bị chặn,"*Mã TC:* TC_AUTH_05 | *Kịch bản:* KB-10 | *Yêu cầu:* YC-29 | *Phân tích:* PT-06
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập)
+
+h3. Dữ liệu đầu vào
+Email: email-sai-dinh-dang, Mật khẩu: Matkhau123
+
+h3. Các bước
+1. Nhập dữ liệu
+2. Bấm Đăng nhập
+
+h3. Kết quả mong đợi
+Báo lỗi định dạng email
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_AUTH_05,KB-10,YC-29,tu_dong,
+Task,[TC_AUTH_06] Đăng nhập sai thông tin hiển thị lỗi,"*Mã TC:* TC_AUTH_06 | *Kịch bản:* KB-10 | *Yêu cầu:* YC-30 | *Phân tích:* PT-06, PT-07
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập)
+
+h3. Dữ liệu đầu vào
+Email: khongtontai_autotest@example.com, Mật khẩu: SaiMatKhau123
+
+h3. Các bước
+1. Nhập dữ liệu
+2. Bấm Đăng nhập
+
+h3. Kết quả mong đợi
+API trả 4xx; hiện ""Email hoặc mật khẩu không đúng""; vẫn ở popup
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_AUTH_06,KB-10,YC-30,tu_dong,
+Task,[TC_AUTH_07] Chống SQL Injection ở form đăng nhập,"*Mã TC:* TC_AUTH_07 | *Kịch bản:* KB-10 | *Yêu cầu:* YC-31 | *Phân tích:* PT-07
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập)
+
+h3. Dữ liệu đầu vào
+Email: admin@sahafa.com, Mật khẩu: ' OR '1'='1' --
+
+h3. Các bước
+1. Nhập dữ liệu
+2. Bấm Đăng nhập
+
+h3. Kết quả mong đợi
+API trả 4xx (không đăng nhập được, không lỗi 5xx)
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_AUTH_07,KB-10,YC-31,tu_dong,
+Task,[TC_AUTH_08] Đăng ký: email sai định dạng bị chặn,"*Mã TC:* TC_AUTH_08 | *Kịch bản:* KB-11 | *Yêu cầu:* YC-32 | *Phân tích:* PT-09
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập), chuyển sang tab Đăng ký. Request /api/auth/register bị chặn để không tạo tài khoản rác
+
+h3. Dữ liệu đầu vào
+Họ tên: Nguyễn Văn Test, Email: abc, Mật khẩu: Matkhau123
+
+h3. Các bước
+1. Nhập dữ liệu
+2. Bấm Đăng ký
+
+h3. Kết quả mong đợi
+Báo lỗi định dạng email
+
+h3. Hậu điều kiện cần dọn
+Không có (request đăng ký bị chặn)",Medium,testcase,TC_AUTH_08,KB-11,YC-32,tu_dong,
+Task,[TC_AUTH_09] Đăng ký: mật khẩu dưới 8 ký tự bị chặn,"*Mã TC:* TC_AUTH_09 | *Kịch bản:* KB-11 | *Yêu cầu:* YC-32 | *Phân tích:* PT-10
+*Loại ca:* Biên | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập), chuyển sang tab Đăng ký. Request /api/auth/register bị chặn để không tạo tài khoản rác
+
+h3. Dữ liệu đầu vào
+Họ tên: Nguyễn Văn Test, Email hợp lệ ngẫu nhiên, Mật khẩu: 123
+
+h3. Các bước
+1. Nhập dữ liệu
+2. Bấm Đăng ký
+
+h3. Kết quả mong đợi
+Form không gửi request đăng ký (placeholder yêu cầu tối thiểu 8 ký tự)
+
+h3. Hậu điều kiện cần dọn
+Không có (request đăng ký bị chặn)",High,testcase,TC_AUTH_09,KB-11,YC-32,tu_dong,
+Task,[TC_AUTH_10] Đăng ký: bỏ trống họ tên bị chặn,"*Mã TC:* TC_AUTH_10 | *Kịch bản:* KB-11 | *Yêu cầu:* YC-32 | *Phân tích:* PT-08
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập), chuyển sang tab Đăng ký. Request /api/auth/register bị chặn để không tạo tài khoản rác
+
+h3. Dữ liệu đầu vào
+Họ tên: rỗng, Email hợp lệ, Mật khẩu: Matkhau123
+
+h3. Các bước
+1. Nhập dữ liệu
+2. Bấm Đăng ký
+
+h3. Kết quả mong đợi
+Form không gửi request đăng ký
+
+h3. Hậu điều kiện cần dọn
+Không có (request đăng ký bị chặn)",Medium,testcase,TC_AUTH_10,KB-11,YC-32,tu_dong,
+Task,[TC_AUTH_11] Đăng nhập thành công với tài khoản hợp lệ,"*Mã TC:* TC_AUTH_11 | *Kịch bản:* KB-10 | *Yêu cầu:* YC-28 | *Phân tích:* PT-06, PT-07
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập). Có tài khoản test (biến môi trường TEST_EMAIL, TEST_PASSWORD)
+
+h3. Dữ liệu đầu vào
+Tài khoản test của nhóm
+
+h3. Các bước
+1. Nhập email, mật khẩu đúng
+2. Bấm Đăng nhập
+
+h3. Kết quả mong đợi
+API trả 200, popup đóng, ở trạng thái đã đăng nhập
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_AUTH_11,KB-10,YC-28,tu_dong,
+Task,[TC_API_01] GET /api/books trả danh sách hợp lệ,"*Mã TC:* TC_API_01 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-36 | *Phân tích:* PT-11
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books
+
+h3. Các bước
+1. Gửi request
+2. Kiểm tra status và cấu trúc JSON
+
+h3. Kết quả mong đợi
+200, success = true, data là mảng không rỗng, mỗi sách có book_id, book_title, book_slug, price
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_API_01,KB-12,YC-36,tu_dong,
+Task,[TC_API_02] Tham số limit giới hạn số bản ghi,"*Mã TC:* TC_API_02 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-36 | *Phân tích:* PT-11
+*Loại ca:* Biên | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books?limit=4
+
+h3. Các bước
+1. Gửi request
+
+h3. Kết quả mong đợi
+data có ≤ 4 phần tử
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_API_02,KB-12,YC-36,tu_dong,
+Task,[TC_API_03] Sắp xếp theo total_sold giảm dần,"*Mã TC:* TC_API_03 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-04, YC-36 | *Phân tích:* PT-11
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books?sort=total_sold&order=DESC&limit=10
+
+h3. Các bước
+1. Gửi request
+2. Kiểm tra thứ tự total_sold
+
+h3. Kết quả mong đợi
+total_sold giảm dần
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_API_03,KB-12,YC-04,YC-36,tu_dong
+Task,[TC_API_04] Tìm kiếm qua API trả kết quả liên quan,"*Mã TC:* TC_API_04 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-36 | *Phân tích:* PT-01
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books?search=hobbit
+
+h3. Các bước
+1. Gửi request
+
+h3. Kết quả mong đợi
+Có kết quả, mọi tên sách chứa ""hobbit""
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_API_04,KB-12,YC-36,tu_dong,
+Task,[TC_API_05] GET /api/books/genres có slug duy nhất,"*Mã TC:* TC_API_05 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-17 | *Phân tích:* —
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books/genres
+
+h3. Các bước
+1. Gửi request
+2. Kiểm tra trùng slug
+
+h3. Kết quả mong đợi
+Danh sách không rỗng, genre_slug không trùng
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_API_05,KB-12,YC-17,tu_dong,
+Task,[TC_API_06] Chi tiết sách theo slug,"*Mã TC:* TC_API_06 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-18 | *Phân tích:* PT-04
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books/the-hobbit
+
+h3. Các bước
+1. Gửi request
+
+h3. Kết quả mong đợi
+200, book_title = The Hobbit, stock_quantity ≥ 0, có tác giả
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_API_06,KB-12,YC-18,tu_dong,
+Task,[TC_API_07] Slug không tồn tại trả 404,"*Mã TC:* TC_API_07 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-21 | *Phân tích:* PT-04
+*Loại ca:* Ngoại lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books/khong-ton-tai-abc123
+
+h3. Các bước
+1. Gửi request
+
+h3. Kết quả mong đợi
+HTTP 404
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_API_07,KB-12,YC-21,tu_dong,
+Task,[TC_API_08] Lọc theo category không gây lỗi máy chủ,"*Mã TC:* TC_API_08 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-17 | *Phân tích:* PT-02
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books?category=horror và ?category=fantasy
+
+h3. Các bước
+1. Gửi từng request
+
+h3. Kết quả mong đợi
+HTTP 200
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_API_08,KB-12,YC-17,tu_dong,
+Task,[TC_API_09] Đăng nhập sai qua API trả 400/401 kèm thông báo,"*Mã TC:* TC_API_09 | *Kịch bản:* KB-13 | *Yêu cầu:* YC-30 | *Phân tích:* PT-06, PT-07
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+POST /api/auth/login {email: khongtontai_autotest@example.com, password: SaiMatKhau123}
+
+h3. Các bước
+1. Gửi request
+
+h3. Kết quả mong đợi
+400 hoặc 401, success = false, có message
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",High,testcase,TC_API_09,KB-13,YC-30,tu_dong,
+Task,[TC_API_10] Đăng nhập thiếu trường trả lỗi 4xx,"*Mã TC:* TC_API_10 | *Kịch bản:* KB-13 | *Yêu cầu:* YC-30 | *Phân tích:* PT-06
+*Loại ca:* Lớp tương đương không hợp lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+POST /api/auth/login {}
+
+h3. Các bước
+1. Gửi request
+
+h3. Kết quả mong đợi
+Status 4xx, không phải 5xx
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_API_10,KB-13,YC-30,tu_dong,
+Task,[TC_API_11] Flash sale: giá sau giảm không lớn hơn giá gốc,"*Mã TC:* TC_API_11 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-07 | *Phân tích:* PT-05
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books/flash-sale
+
+h3. Các bước
+1. Gửi request
+2. So price với oldPrice
+
+h3. Kết quả mong đợi
+price ≤ oldPrice với mọi sách
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_API_11,KB-12,YC-07,tu_dong,
+Task,[TC_API_12] Thời gian phản hồi API dưới 2 giây,"*Mã TC:* TC_API_12 | *Kịch bản:* KB-12 | *Yêu cầu:* YC-38 | *Phân tích:* PT-11, PT-13
+*Loại ca:* Phi chức năng | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Có kết nối mạng tới https://sahafa.dungcan.id.vn/api
+
+h3. Dữ liệu đầu vào
+GET /api/books?limit=10; ngưỡng 2000 ms
+
+h3. Các bước
+1. Gửi request, đo thời gian
+
+h3. Kết quả mong đợi
+Phản hồi < 2000 ms
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_API_12,KB-12,YC-38,tu_dong,
+Task,[TC_NAV_01] Các trang tĩnh tải được và có nội dung,"*Mã TC:* TC_NAV_01 | *Kịch bản:* KB-14 | *Yêu cầu:* YC-34 | *Phân tích:* PT-12
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+11 trang: /about, /blog, /flash-sale, /gift-card, /trending, /new-arrivals, /suggestions, 3 trang /policy/..., /store-system
+
+h3. Các bước
+1. Mở lần lượt từng trang
+
+h3. Kết quả mong đợi
+HTTP 200, không hiện ""Trang không tìm thấy"", nội dung chính > 20 ký tự
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_NAV_01,KB-14,YC-34,tu_dong,
+Task,[TC_NAV_02] Đường dẫn không tồn tại hiển thị trang 404,"*Mã TC:* TC_NAV_02 | *Kịch bản:* KB-14 | *Yêu cầu:* YC-35 | *Phân tích:* PT-12
+*Loại ca:* Ngoại lệ | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+URL: /trang-khong-ton-tai-xyz
+
+h3. Các bước
+1. Mở URL
+2. Bấm ""Về trang chủ""
+
+h3. Kết quả mong đợi
+Hiện 404, ""Trang không tìm thấy""; nút quay về /
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_NAV_02,KB-14,YC-35,tu_dong,
+Task,[TC_NAV_03] Link chính sách trong popup đăng nhập trỏ tới trang thật,"*Mã TC:* TC_NAV_03 | *Kịch bản:* KB-14 | *Yêu cầu:* YC-33 | *Phân tích:* PT-12
+*Loại ca:* Luồng chính | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Chưa đăng nhập. Đã mở https://sahafa.dungcan.id.vn. Đã mở popup Đăng nhập (hover icon tài khoản > Đăng nhập)
+
+h3. Dữ liệu đầu vào
+Không
+
+h3. Các bước
+1. Đọc href của link ""Điều khoản sử dụng"" và ""Chính sách bảo mật""
+
+h3. Kết quả mong đợi
+href trỏ tới trang /policy/... (không phải ""#"")
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Low,testcase,TC_NAV_03,KB-14,YC-33,tu_dong,
+Task,[TC_RESP_01] Không tràn ngang trên điện thoại,"*Mã TC:* TC_RESP_01 | *Kịch bản:* KB-15 | *Yêu cầu:* YC-40 | *Phân tích:* —
+*Loại ca:* Phi chức năng | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Giả lập Pixel 7
+
+h3. Dữ liệu đầu vào
+4 trang: /, /books/the-hobbit, /books?search=hobbit, /cart
+
+h3. Các bước
+1. Mở từng trang
+2. So scrollWidth với chiều rộng màn hình
+
+h3. Kết quả mong đợi
+Trang không rộng hơn màn hình
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_RESP_01,KB-15,YC-40,tu_dong,
+Task,[TC_RESP_02] Tìm kiếm dùng được trên điện thoại,"*Mã TC:* TC_RESP_02 | *Kịch bản:* KB-15 | *Yêu cầu:* YC-40 | *Phân tích:* —
+*Loại ca:* Phi chức năng | *Tự động hoá:* Có
+
+h3. Tiền điều kiện
+Giả lập Pixel 7. Đã mở https://sahafa.dungcan.id.vn
+
+h3. Dữ liệu đầu vào
+Từ khóa: hobbit
+
+h3. Các bước
+1. Nhập ""hobbit""
+2. Nhấn Enter
+
+h3. Kết quả mong đợi
+Ô tìm kiếm hiển thị; hiện The Hobbit
+
+h3. Hậu điều kiện cần dọn
+Không có (chỉ đọc dữ liệu)",Medium,testcase,TC_RESP_02,KB-15,YC-40,tu_dong,
