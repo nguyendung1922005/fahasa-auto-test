@@ -1,0 +1,5 @@
+ma_tc,mo_ta,tu_khoa,sach_mong_doi
+TC_SEARCH_01,Tên sách viết thường,hobbit,The Hobbit
+TC_SEARCH_04,Không phân biệt hoa thường,HoBBiT,The Hobbit
+TC_SEARCH_05,Khoảng trắng thừa đầu và cuối,   hobbit   ,The Hobbit
+TC_SEARCH_06,Tiếng Việt có dấu,Bạch Dạ Hành,Bạch Dạ Hành
