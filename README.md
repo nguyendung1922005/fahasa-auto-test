@@ -1,128 +1,129 @@
-# Kiểm thử tự động – Sahafa Book Store (INT1401 – bài tập lớn)
+# Sahafa Bookstore — Automated Testing Suite (`sahafa-automation`)
 
-Hệ thống dưới kiểm thử: website nhà sách **Sahafa** – https://sahafa.dungcan.id.vn
+Bộ kiểm thử tự động (UI, API, Bảo mật, Hiệu năng, Chịu tải & E2E) cho website thương mại điện tử **Sahafa Bookstore** (`https://sahafa.dungcan.id.vn`), xây dựng theo mô hình **Page Object Model (POM)** bằng **Selenium WebDriver** và **pytest**, đồng bộ dữ liệu test từ file `Sahafa_AIO_TestCases_test_update.xlsx` (Jira + AIO Tests).
 
-Công cụ: **Selenium 4 + pytest (Python)**, đúng công cụ nhóm Web của môn học. Báo cáo HTML xuất bằng **pytest-html**.
-Thuộc mức 2 trong sheet 13 của bộ mẫu biểu (lập trình cơ bản + gọi giao diện lập trình).
+---
 
-## Cấu trúc
+## 1. Tổng quan
 
+- **Hệ thống kiểm thử (SUT):** `https://sahafa.dungcan.id.vn` (API tại `/api`, Swagger tại `/api/docs`)
+- **Bộ test case nguồn:** `Sahafa_AIO_TestCases_test_update.xlsx` — **273 test case** (66 `Automated`, 207 `Manual`) chia theo 8 module
+- **Phạm vi auto:** Bao phủ toàn bộ 66 test case `Automated` cùng các kịch bản API, Security, E2E và chịu tải đồng thời (bao gồm kịch bản **bắn 30 request đăng nhập cùng lúc** ở `TC_M7_54` bằng `ThreadPoolExecutor` + `threading.Barrier`)
+- **Nguyên tắc code:** Tách biệt hoàn toàn locator trong `pages/locators.py`, dùng `WebDriverWait` (không dùng `time.sleep`), gắn marker `load` và `destructive` để tránh ảnh hưởng dữ liệu dùng chung trên môi trường thật
+
+---
+
+## 2. Công nghệ & Thư viện (`requirements.txt`)
+
+- **Python:** 3.10+
+- `selenium>=4.27.0` — tự động hóa trình duyệt Chrome (desktop & giả lập Pixel 7)
+- `pytest>=8.3.0` — thực thi test suite, marker, fixture
+- `pytest-html>=4.1.1` — xuất báo cáo HTML tự chứa kèm ảnh chụp màn hình khi UI fail
+- `requests>=2.32.0` — kiểm thử API, Security và bắn request đồng thời
+- `python-dotenv>=1.0.1` — đọc cấu hình từ file `.env`
+
+---
+
+## 3. Cấu trúc thư mục
+
+```text
+sahafa-automation/
+├── requirements.txt             # Thư viện cần cài
+├── pytest.ini                   # Cấu hình pytest, markers, xuất báo cáo mặc định vào reports/
+├── .env.example                 # Mẫu biến môi trường (copy thành .env, không commit mật khẩu thật)
+├── conftest.py                  # Fixtures Chrome/mobile/headless, token 3 vai trò, chụp ảnh khi fail
+│
+├── utils/                       # Hàm dùng chung cho UI & API
+│   ├── __init__.py
+│   ├── config.py                # Đọc URL, tài khoản Phase 0, voucher test, ngưỡng hiệu năng/tải
+│   ├── api_client.py            # Wrapper requests.Session, đính Bearer token, send_concurrent()
+│   └── data_helpers.py          # Giải mã/giả lập JWT, parse giá VND, p95, SQL error signatures
+│
+├── pages/                       # Page Object Model (không để locator trong file test)
+│   ├── __init__.py
+│   ├── locators.py              # Tập trung toàn bộ selector của web Sahafa
+│   ├── base_page.py             # Hàm nền: WebDriverWait, hover, DOMContentLoaded, overflow, ảnh lỗi, JS log
+│   ├── home_page.py             # Header, tìm kiếm, autocomplete, popup login, chatbot
+│   ├── auth_modal.py            # Đăng nhập / Đăng ký / Quên mật khẩu / Hồ sơ
+│   ├── catalog_page.py          # Chi tiết sách, tăng/giảm SL, Thêm giỏ / Mua ngay
+│   └── cart_page.py             # Giỏ hàng, voucher, checkout
+│
+├── tests/                       # Kịch bản kiểm thử chia theo đúng 8 module
+│   ├── __init__.py
+│   ├── test_m1_home.py          # M1-Home (28 TC tổng)
+│   ├── test_m2_account.py       # M2-Account (34 TC tổng)
+│   ├── test_m3_catalog.py       # M3-Catalog (36 TC tổng)
+│   ├── test_m4_cart.py          # M4-Cart (32 TC tổng)
+│   ├── test_m5_order.py         # M5-Order (33 TC tổng)
+│   ├── test_m6_admin.py         # M6-Admin (37 TC tổng)
+│   ├── test_m7_api_sec.py       # M7-API-Sec + chịu tải 30 req đồng thời (62 TC tổng)
+│   └── test_e2e_flow.py         # E2E-Flow (11 TC tổng)
+│
+└── reports/                     # Tự sinh khi chạy: junit.xml, report.html, screenshots/
 ```
-kichban_tu_dong/                 Mã nguồn kịch bản tự động (tên thư mục theo quy ước nộp bài)
-  requirements.txt               Thư viện cần cài
-  pytest.ini                     Cấu hình pytest (tự xuất bao_cao/report.html)
-  conftest.py                    Mở/đóng Chrome, giả lập điện thoại, chụp màn hình khi lỗi
-  locators.py                    Toàn bộ cách xác định phần tử – giao diện đổi thì sửa ở đây
-  pages/                         Page Object: BasePage, HomePage, AuthModal, BookDetailPage
-  du_lieu/tu_khoa_tim_kiem.csv   Bộ dữ liệu cho kịch bản tìm kiếm
-  tests/                         Các bài kiểm thử (KBA-01 … KBA-07)
-  bao_cao/                       report.html, junit_lan*.xml, ảnh chụp khi lỗi
-  run_log.md                     Kết quả 3 lần chạy liên tiếp
-  chay_kiem_thu.py               Chạy cả đợt theo kế hoạch: kiểm tra nhanh, 3 lượt, điền hồ sơ, đánh giá
-  fill_excel.py                  Điền kết quả chạy vào hồ sơ kiểm thử Excel (khai báo mã TC, KB, YC, PT, DL)
-INT1401_Nhom08_HoSoKiemThu.xlsx  Hồ sơ kiểm thử (bộ mẫu biểu của môn) đã điền
-BUG_REPORT.md                    Tóm tắt các lỗi phát hiện được
-```
 
-| Mã KBA | File | Nội dung | Số ca |
-|---|---|---|---|
-| KBA-01 | tests/test_home.py | Trang chủ, Flash Sale, ảnh lỗi, lỗi JS, hiệu năng | 11 |
-| KBA-02 | tests/test_search.py | Tìm kiếm (dữ liệu từ CSV), XSS, lọc danh mục | 13 |
-| KBA-03 | tests/test_book_detail.py | Chi tiết sách, giá trị biên số lượng, giỏ hàng/thanh toán khi chưa đăng nhập | 14 |
-| KBA-04 | tests/test_auth.py | Đăng nhập/đăng ký: kiểm thử âm, SQL Injection | 11 |
-| KBA-05 | tests/test_api.py | API sách và đăng nhập (requests) | 12 |
-| KBA-06 | tests/test_pages.py | 11 trang tĩnh, trang 404 | 3 |
-| KBA-07 | tests/test_responsive.py | Giao diện điện thoại (Pixel 7) | 2 |
+---
 
-## Cài đặt
+## 4. Cài đặt môi trường
 
-Cần Python 3.10+ và trình duyệt Chrome. Selenium tự tải ChromeDriver phù hợp.
-
-```powershell
-cd kichban_tu_dong
-```
-
-```powershell
+```bash
+cd sahafa-automation
+python -m venv .venv
+.venv\Scripts\activate      # Windows PowerShell/CMD (Ubuntu: source .venv/bin/activate)
 pip install -r requirements.txt
+copy .env.example .env      # Ubuntu: cp .env.example .env
 ```
 
-## Chạy
+Mở file `.env` và kiểm tra/điền trước khi chạy:
+- Tài khoản Phase 0: `ADMIN_*`, `STAFF_*`, `CUSTOMER_*`
+- Tài khoản test mật khẩu riêng (tránh làm hỏng mật khẩu tài khoản chung): `QA_RESET_EMAIL`, `QA_PWD_EMAIL`, `QA_PWD_PASSWORD`, `QA_FLOW_EMAIL`
+- Ngưỡng tải mặc định: `LOAD_LOGIN_CONCURRENCY=30`, `LOAD_BROWSE_CONCURRENCY=30`, `LOAD_WEBHOOK_CONCURRENCY=30`, `LOAD_ORDER_RACE_CONCURRENCY=20`
+- Tùy chọn đơn QR có sẵn để chạy test webhook SePay: `TEST_QR_ORDER_ID`, `TEST_QR_ORDER_AMOUNT`
 
-### Cả đợt kiểm thử theo kế hoạch (sheet 04, 09)
+---
 
-Đóng file Excel hồ sơ trước, rồi chạy:
+## 5. Hướng dẫn chạy kiểm thử
 
-```powershell
-python chay_kiem_thu.py
+`pytest.ini` đã cấu hình sẵn `-v --tb=short --html=reports/report.html --self-contained-html --junitxml=reports/junit.xml`, nên khi chạy không cần truyền lại `-v` hay `--html=...`.
+
+```bash
+# Chạy an toàn toàn bộ UI + API + Security (không bắn tải, không tạo đơn rác)
+pytest -m "not load and not destructive" --headless
+
+# Chạy riêng bộ chịu tải (gồm 30 request đăng nhập đồng thời TC_M7_54)
+pytest -m load -s
+
+# Chạy riêng 1 case đăng nhập 30 phát cùng lúc
+pytest tests/test_m7_api_sec.py -k "TC_M7_54" -s
+
+# Chạy Smoke test nhanh (loại trừ case có ghi/tạo dữ liệu)
+pytest -m "smoke and not destructive"
+
+# Chạy riêng responsive trên giả lập Pixel 7
+pytest -m mobile
 ```
 
-Script này làm lần lượt (khoảng 6 phút, mỗi lượt khoảng 1 phút 45 giây):
-1. **Kiểm tra nhanh** (`pytest -m smoke`). Nếu không đạt thì tạm dừng, không chạy tiếp.
-2. **Chạy toàn bộ 3 lượt liên tiếp**, lưu `bao_cao/junit_lan1..3.xml` và `console_lan1..3.txt`.
-3. **Điền hồ sơ Excel** và tạo `run_log.md`.
-4. **In kết quả 5 tiêu chuẩn hoàn thành** (kế hoạch, mục 12).
+Một số tùy chọn hữu ích khác:
+- `pytest -m security` — chỉ chạy nhóm kiểm thử bảo mật (SQLi, XSS, JWT, RBAC, headers, path traversal)
+- `pytest -m m1` (tương tự `m2` .. `m7`, `e2e`) — chạy riêng từng module
+- `pytest -m "destructive"` — chạy các test tạo/sửa dữ liệu trên server (chỉ chạy sau khi đã cấu hình tài khoản riêng trong `.env`)
 
-Chỉ đánh giá lại kết quả đã có, không chạy lại:
+### Danh sách markers trong `pytest.ini`
+`smoke`, `ui`, `api`, `security`, `performance`, `load`, `mobile`, `e2e`, `destructive`, `m1`, `m2`, `m3`, `m4`, `m5`, `m6`, `m7`.
 
-```powershell
-python chay_kiem_thu.py --chi-danh-gia
-```
+---
 
-### Chạy một lượt
+## 6. Báo cáo kết quả
 
-Báo cáo ở `kichban_tu_dong/bao_cao/report.html`, có thêm cột Mã TC, Kịch bản, Yêu cầu, Ưu tiên:
+Sau mỗi lượt chạy, kết quả được tự động xuất vào thư mục `reports/`:
+- `reports/report.html` — báo cáo chi tiết (nhúng sẵn ảnh chụp màn hình base64 cho test UI bị fail)
+- `reports/junit.xml` — file kết quả chuẩn JUnit để import thẳng vào Test Cycle trên AIO Tests / Jira
+- `reports/screenshots/` — thư mục lưu ảnh chụp màn hình khi test UI thất bại
 
-```powershell
-pytest
-```
+---
 
-Không nên chạy song song (`--song-song 4` hoặc `pytest -n 4`) khi lấy kết quả chính thức. Đã đo ngày 09/12/2026: máy chủ Sahafa không chịu được 2–4 Chrome tải trang cùng lúc, sinh thêm 8–12 ca timeout giả. Cũng đừng chạy hai đợt cùng lúc.
+## 7. Lưu ý trước khi chạy thật
 
-Cả lượt dùng chung **một** Chrome; trước mỗi test, `conftest.py` dọn sạch cookie, localStorage, sessionStorage, tab thừa, alert, request bị chặn và nhật ký, nên mỗi test vẫn bắt đầu như trên Chrome mới. Muốn mỗi test một Chrome riêng như trước (chậm hơn khoảng 3 lần): `pytest --chrome-rieng`.
-
-Trước mỗi lượt, `conftest.py` tự kiểm tra website và API. Nếu một trong hai không trả về 200, pytest dừng với mã thoát 3 (kế hoạch, mục 11).
-
-### Chạy theo kịch bản, ưu tiên
-
-Mỗi test được gắn nhãn (marker) theo hồ sơ:
-
-```powershell
-pytest -m KB04
-```
-
-```powershell
-pytest -m uu_tien_cao
-```
-
-```powershell
-pytest -m smoke
-```
-
-Mở cửa sổ Chrome để xem khi chạy (mặc định chạy ẩn):
-
-```powershell
-pytest --headed
-```
-
-Chạy riêng một kịch bản hoặc một ca:
-
-```powershell
-pytest tests/test_search.py
-```
-
-```powershell
-pytest -k tc_cart_02
-```
-
-Ca `TC_AUTH_11` (đăng nhập thành công) cần tài khoản test – không ghi mật khẩu vào code:
-
-```powershell
-$env:TEST_EMAIL="email_test@example.com"; $env:TEST_PASSWORD="matkhau"; pytest tests/test_auth.py
-```
-
-## Nguyên tắc đã áp dụng
-
-- Không dùng `time.sleep`: mọi chỗ chờ đều là chờ tường minh (`WebDriverWait` + `expected_conditions`).
-- Tổ chức theo Page Object: bài kiểm thử không chứa locator, chỉ gọi hàm của trang.
-- Ca đăng ký sai **chặn request** `/api/auth/register` (Chrome DevTools Protocol) nên không tạo tài khoản rác trên hệ thống thật.
-- Bài lỗi tự chụp màn hình, gắn thẳng vào báo cáo HTML (bằng chứng cho sheet 11).
+1. Mở DevTools đối chiếu lại các selector trong `pages/locators.py` nếu giao diện bản deploy có thay đổi class/cấu trúc DOM.
+2. Không commit file `.env` chứa mật khẩu thật lên Git.
+3. Trong `TC_M7_54`, tùy chọn `-s` giúp hiển thị trực tiếp `status_counts`, `avg_ms`, `p95_ms`, `max_ms` trên terminal; lệnh `-k "TC_M7_54"` sẽ chạy cả 2 biến thể (30 login hợp lệ và 30 login trộn 80% đúng / 20% sai).
