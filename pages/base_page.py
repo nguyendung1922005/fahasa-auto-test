@@ -1,6 +1,12 @@
 from typing import Optional
 
-from selenium.common.exceptions import NoAlertPresentException, TimeoutException
+import re
+
+from selenium.common.exceptions import (
+    NoAlertPresentException,
+    TimeoutException,
+    UnexpectedAlertPresentException,
+)
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
@@ -15,6 +21,7 @@ class BasePage:
         self.driver = driver
         self.timeout = timeout if timeout is not None else Config.DEFAULT_WAIT_SEC
         self.wait = WebDriverWait(driver, self.timeout)
+        self.last_alert_text = ""
 
     def open(self, path: str = "/") -> None:
         url = path if path.startswith("http") else f"{Config.BASE_URL}{path if path.startswith('/') else '/' + path}"
@@ -22,7 +29,48 @@ class BasePage:
         self.wait_for_ready()
 
     def wait_for_ready(self) -> None:
-        self.wait.until(lambda d: d.execute_script("return document.readyState") == "complete")
+        try:
+            self.wait.until(lambda d: d.execute_script("return document.readyState") == "complete")
+        except UnexpectedAlertPresentException as exc:
+            # Web chặn truy cập bằng window.alert (vd: "Bạn không có quyền truy cập trang này!")
+            self.last_alert_text = exc.alert_text or ""
+            self.accept_alert_if_present()
+            self.wait.until(lambda d: d.execute_script("return document.readyState") == "complete")
+
+    def wait_body_contains_any(self, texts: tuple, timeout: float = 6.0) -> str:
+        """Chờ nội dung tải bất đồng bộ chứa một trong các chuỗi; trả về body (chữ thường)."""
+        try:
+            WebDriverWait(self.driver, timeout, poll_frequency=0.3).until(
+                lambda d: any(t in d.find_element(By.TAG_NAME, "body").text.lower() for t in texts)
+            )
+        except TimeoutException:
+            pass
+        return self.get_body_text().lower()
+
+    def accept_alert_after_action(self, timeout: float = 3.0) -> str:
+        """Đóng alert (nếu có) xuất hiện sau một thao tác, trả về nội dung alert."""
+        if self.has_alert(timeout):
+            self.last_alert_text = self.accept_alert_if_present() or ""
+        return self.last_alert_text
+
+    def wait_for_result_count(self, timeout: float = 6.0) -> int:
+        """Trang danh sách sách tải kết quả bất đồng bộ: ban đầu hiện "Tìm thấy 0" rồi mới cập nhật.
+
+        Chờ tới khi số kết quả > 0 (hoặc hết thời gian) rồi trả về số đọc được, -1 nếu không có dòng đếm.
+        """
+        pattern = re.compile(r"Tìm thấy\s+(\d+)\s+cuốn sách")
+        last = [-1]
+
+        def _loaded(d):
+            m = pattern.search(d.find_element(By.TAG_NAME, "body").text)
+            last[0] = int(m.group(1)) if m else -1
+            return last[0] > 0
+
+        try:
+            WebDriverWait(self.driver, timeout, poll_frequency=0.3).until(_loaded)
+        except TimeoutException:
+            pass
+        return last[0]
 
     def find(self, locator: tuple, timeout: Optional[int] = None):
         w = WebDriverWait(self.driver, timeout) if timeout else self.wait

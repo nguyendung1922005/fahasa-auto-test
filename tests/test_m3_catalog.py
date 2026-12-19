@@ -187,7 +187,8 @@ def test_TC_M3_17_18_quantity_plus_minus_and_lower_bound(driver):
 @pytest.mark.ui
 def test_TC_M3_19_quantity_upper_bound_stock(driver, api):
     books = extract_items(api.get_books(limit=100).json_data)
-    in_stock = [b for b in books if int(b.get("stock_quantity", 0)) > 0]
+    # Bỏ các sách QA tải lên không có slug (không mở được trang chi tiết)
+    in_stock = [b for b in books if int(b.get("stock_quantity", 0)) > 0 and b.get("book_slug")]
     assert in_stock, "Không có sách còn hàng"
     smallest = min(in_stock, key=lambda b: int(b["stock_quantity"]))
     stock = int(smallest["stock_quantity"])

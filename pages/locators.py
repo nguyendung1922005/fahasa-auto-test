@@ -11,30 +11,22 @@ class HomeLocators:
         By.CSS_SELECTOR,
         "header input[type='search'], header input[placeholder*='Tìm kiếm' i], input[placeholder*='Tìm kiếm sách' i]",
     )
-    SEARCH_BUTTON = (
-        By.CSS_SELECTOR,
-        "header button[type='submit'], header .search-btn, header button[aria-label*='tìm' i]",
-    )
-    AUTOCOMPLETE_ITEMS = (
-        By.CSS_SELECTOR,
-        ".search-suggestions a, .search-results-dropdown a, .autocomplete-list li, .search-dropdown a",
-    )
+    # Nút kính lúp nằm ngay sau ô tìm kiếm
+    SEARCH_BUTTON = (By.CSS_SELECTOR, "header input[placeholder*='Tìm kiếm' i] + button")
+    # Mỗi gợi ý là 1 khối trong danh sách cuộn bên dưới ô tìm kiếm
+    AUTOCOMPLETE_ITEMS = (By.CSS_SELECTOR, "header .custom-scrollbar > div")
     CART_ICON = (By.CSS_SELECTOR, "header a[href='/cart'], header .cart-icon, a[href*='/cart']")
+    # Icon tài khoản: khối "group" ngay sau icon giỏ hàng trên header (Vue + Tailwind, không có class riêng)
     ACCOUNT_ICON = (
-        By.CSS_SELECTOR,
-        "header .account-menu, header .user-menu, header .account-icon, header [class*='account'], header [class*='user']",
-    )
-    LOGIN_MENU_BTN = (
         By.XPATH,
-        "//button[contains(., 'Đăng nhập')] | //a[contains(., 'Đăng nhập')]",
+        "//header//a[@href='/cart']/following-sibling::div[contains(@class,'group')][1]",
     )
-    REGISTER_MENU_BTN = (
-        By.XPATH,
-        "//button[contains(., 'Đăng ký')] | //a[contains(., 'Đăng ký')]",
-    )
+    _ACCOUNT_MENU = "//header//a[@href='/cart']/following-sibling::div[contains(@class,'group')][1]"
+    LOGIN_MENU_BTN = (By.XPATH, _ACCOUNT_MENU + "//*[self::button or self::a][contains(., 'Đăng nhập')]")
+    REGISTER_MENU_BTN = (By.XPATH, _ACCOUNT_MENU + "//*[self::button or self::a][contains(., 'Đăng ký')]")
     LOGOUT_MENU_BTN = (
         By.XPATH,
-        "//button[contains(., 'Đăng xuất')] | //a[contains(., 'Đăng xuất')]",
+        _ACCOUNT_MENU + "//*[self::button or self::a or self::li or self::div][normalize-space()='Đăng xuất']",
     )
     BOOK_CARDS = (By.CSS_SELECTOR, ".book-card, .product-card, a[href^='/books/']")
     FLASH_SALE_SECTION = (
@@ -47,22 +39,15 @@ class HomeLocators:
         By.XPATH,
         "//a[contains(., 'Giả Tưởng') or contains(@href, 'category=fantasy')]",
     )
+    # Chatbot: nút tròn cố định góc phải dưới; khung chat mở phía trên nút
+    _CHAT_INPUT_XP = "//input[contains(@placeholder, 'Nhập tin nhắn')]"
     CHATBOT_TOGGLE = (
-        By.CSS_SELECTOR,
-        ".chatbot-toggle, .chat-toggle, button[aria-label*='chat' i], [class*='chat-btn'], [class*='chatbot'] button",
+        By.XPATH,
+        "//div[contains(@class,'fixed') and contains(@class,'bottom-') and contains(@class,'right-')]/button",
     )
-    CHATBOT_INPUT = (
-        By.CSS_SELECTOR,
-        ".chatbot-input, .chat-input, [class*='chat'] input[type='text'], [class*='chat'] textarea",
-    )
-    CHATBOT_SEND = (
-        By.CSS_SELECTOR,
-        ".chatbot-send, .chat-send, [class*='chat'] button[type='submit']",
-    )
-    CHATBOT_MESSAGES = (
-        By.CSS_SELECTOR,
-        ".chatbot-messages, .chat-messages, [class*='chat-body'], [class*='message-list']",
-    )
+    CHATBOT_INPUT = (By.XPATH, _CHAT_INPUT_XP)
+    CHATBOT_SEND = (By.XPATH, _CHAT_INPUT_XP + "/following-sibling::button")
+    CHATBOT_MESSAGES = (By.XPATH, _CHAT_INPUT_XP + "/../preceding-sibling::div[1]")
     GO_HOME_LINK = (
         By.XPATH,
         "//a[contains(., 'Về trang chủ') or contains(., 'Quay lại trang chủ')] | //button[contains(., 'Về trang chủ') or contains(., 'Quay lại trang chủ')]",
@@ -70,12 +55,15 @@ class HomeLocators:
 
 
 class AuthLocators:
-    MODAL = (By.CSS_SELECTOR, ".modal, [role='dialog'], .auth-modal")
-    REGISTER_TAB = (By.XPATH, "//*[self::button or self::a or self::div][normalize-space()='Đăng ký']")
-    LOGIN_TAB = (By.XPATH, "//*[self::button or self::a or self::div][normalize-space()='Đăng nhập']")
+    # Popup đăng nhập/đăng ký: lớp phủ toàn màn hình "fixed inset-0"
+    _MODAL_XP = "//div[contains(@class,'fixed') and contains(@class,'inset-0')][.//form]"
+    MODAL = (By.XPATH, _MODAL_XP)
+    REGISTER_TAB = (By.XPATH, _MODAL_XP + "//button[not(@type='submit')][normalize-space()='Đăng ký']")
+    LOGIN_TAB = (By.XPATH, _MODAL_XP + "//button[not(@type='submit')][normalize-space()='Đăng nhập']")
     FULL_NAME_INPUT = (
         By.CSS_SELECTOR,
-        "input[name='full_name'], input[name='fullName'], input[placeholder*='Họ tên' i], input[placeholder*='họ và tên' i]",
+        "input[name='full_name'], input[name='fullName'], input[placeholder*='Họ tên' i], "
+        "input[placeholder*='họ và tên' i], div.inset-0 form input[type='text']",
     )
     EMAIL_INPUT = (By.CSS_SELECTOR, "input[type='email'], input[name='email'], input[placeholder*='email' i]")
     PASSWORD_INPUT = (By.CSS_SELECTOR, "input[name='password'], input[type='password'], input[placeholder*='mật khẩu' i]")
@@ -95,7 +83,8 @@ class AuthLocators:
 
 class CatalogLocators:
     BOOK_CARDS = (By.CSS_SELECTOR, ".book-card, .product-card, [class*='book-item']")
-    BOOK_TITLE = (By.TAG_NAME, "h1")
+    # Trang chi tiết có thêm <h1> "Gợi Ý Cho Bạn" của khối gợi ý -> loại ra
+    BOOK_TITLE = (By.XPATH, "//main//h1[not(contains(., 'Gợi Ý')) and not(contains(., 'GỢI Ý'))]")
     BOOK_PRICE = (By.CSS_SELECTOR, ".price, .current-price, [class*='price']")
     ADD_TO_CART_BTN = (By.XPATH, "//button[contains(., 'Thêm vào giỏ')]")
     BUY_NOW_BTN = (By.XPATH, "//button[contains(., 'Mua Ngay') or contains(., 'Mua ngay')]")
@@ -108,14 +97,18 @@ class CatalogLocators:
         By.XPATH,
         "//button[normalize-space()='-' or normalize-space()='−'] | //div[contains(@class,'quantity')]//button[1]",
     )
-    BREADCRUMB = (By.CSS_SELECTOR, ".breadcrumb, nav[aria-label*='breadcrumb' i]")
-    BREADCRUMB_HOME = (By.XPATH, "//*[contains(@class,'breadcrumb') or self::nav]//a[contains(., 'Trang chủ')]")
+    # Breadcrumb "Trang chủ / Tên sách" là dòng đầu tiên trong <main>
+    BREADCRUMB_HOME = (By.XPATH, "(//main//a[@href='/' and normalize-space()='Trang chủ'])[1]")
+    BREADCRUMB = (By.XPATH, "(//main//a[@href='/' and normalize-space()='Trang chủ'])[1]/..")
     GO_HOME_BTN = HomeLocators.GO_HOME_LINK
 
 
 class CartLocators:
     ITEM_ROWS = (By.CSS_SELECTOR, ".cart-item, tbody tr, [class*='cart-item']")
-    SHOP_NOW_BTN = (By.XPATH, "//a[contains(., 'MUA SẮM NGAY')] | //button[contains(., 'MUA SẮM NGAY')]")
+    SHOP_NOW_BTN = (
+        By.XPATH,
+        "//*[self::a or self::button][contains(., 'Mua Sắm Ngay') or contains(., 'MUA SẮM NGAY') or contains(., 'Mua sắm ngay')]",
+    )
     PROCEED_CHECKOUT_BTN = (
         By.XPATH,
         "//button[contains(., 'Tiến Hành Thanh Toán') or contains(., 'Thanh toán')] | //a[contains(., 'Tiến Hành Thanh Toán')]",
@@ -123,9 +116,11 @@ class CartLocators:
 
 
 class CheckoutLocators:
-    FULL_NAME_INPUT = (By.CSS_SELECTOR, "input[name='fullName'], input[name='full_name'], input[placeholder*='Họ tên' i]")
-    PHONE_INPUT = (By.CSS_SELECTOR, "input[name='phone'], input[type='tel'], input[placeholder*='điện thoại' i]")
-    DETAIL_INPUT = (By.CSS_SELECTOR, "input[name='address'], textarea[name='address'], input[placeholder*='địa chỉ' i]")
+    # Ô nhập không có name/placeholder: tìm theo nhãn đứng ngay trước
+    ADDRESS_SELECT = (By.XPATH, "//h2[contains(., 'Địa chỉ giao hàng') or contains(., 'ĐỊA CHỈ GIAO HÀNG')]/following::select[1]")
+    FULL_NAME_INPUT = (By.XPATH, "//label[contains(., 'Họ và tên')]/following-sibling::input[1]")
+    PHONE_INPUT = (By.XPATH, "//label[contains(., 'Số điện thoại')]/following-sibling::input[1]")
+    DETAIL_INPUT = (By.XPATH, "//label[contains(., 'Địa chỉ chi tiết')]/following-sibling::input[1]")
     VOUCHER_INPUT = (By.CSS_SELECTOR, "input[placeholder*='mã giảm' i], input[placeholder*='voucher' i], input[name='voucher']")
     APPLY_VOUCHER_BTN = (By.XPATH, "//button[contains(., 'Áp dụng')]")
     PLACE_ORDER_BTN = (By.XPATH, "//button[contains(., 'Đặt hàng') or contains(., 'ĐẶT HÀNG')]")

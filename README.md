@@ -21,6 +21,7 @@ Bộ kiểm thử tự động (UI, API, Bảo mật, Hiệu năng, Chịu tải
 - `pytest-html>=4.1.1` — xuất báo cáo HTML tự chứa kèm ảnh chụp màn hình khi UI fail
 - `requests>=2.32.0` — kiểm thử API, Security và bắn request đồng thời
 - `python-dotenv>=1.0.1` — đọc cấu hình từ file `.env`
+- `pytest-xdist>=3.6.0` — chạy nhiều hàm test song song
 
 ---
 
@@ -84,7 +85,25 @@ Mở file `.env` và kiểm tra/điền trước khi chạy:
 
 ## 5. Hướng dẫn chạy kiểm thử
 
-`pytest.ini` đã cấu hình sẵn `-v --tb=short --html=reports/report.html --self-contained-html --junitxml=reports/junit.xml`, nên khi chạy không cần truyền lại `-v` hay `--html=...`.
+### 5.1. Chạy song song bằng `run_tests.py` (khuyên dùng khi demo)
+
+Mỗi **hàm test** được phát cho một luồng riêng (pytest-xdist, mặc định 6 luồng), nhiều hàm chạy cùng lúc. Kết quả in gọn 1 dòng/hàm, cuối lượt có bảng tổng hợp theo module, tỷ lệ đạt và mức tăng tốc so với chạy tuần tự.
+
+```bash
+python run_tests.py                              # toàn bộ test an toàn (~2 phút thay vì ~11 phút)
+python run_tests.py TC_M1_01 TC_M3_02 TC_M7_05   # chỉ chạy các hàm được chọn, cùng lúc
+python run_tests.py -m m3 -n 8                   # cả module M3 với 8 luồng
+python run_tests.py --list -m m2                 # liệt kê các hàm test của M2
+python run_tests.py --show TC_M2_01              # hiện cửa sổ Chrome để xem trực tiếp
+python run_tests.py -n 0                         # chạy tuần tự 1 luồng để so sánh tốc độ
+python run_tests.py --all                        # gồm cả test tải (load) và test ghi dữ liệu
+```
+
+Các test dùng chung dữ liệu trên server (giỏ hàng/hồ sơ của cùng tài khoản customer, test `destructive`) được tự động gom vào một nhóm và chạy lần lượt trên cùng một luồng; các test `load` cũng chạy lần lượt để số liệu đo không bị nhiễu. Thêm `--classic` để xem output mặc định của pytest.
+
+### 5.2. Chạy bằng pytest trực tiếp
+
+`pytest.ini` đã cấu hình sẵn `-n 6 --dist loadgroup --tb=short --html=reports/report.html --self-contained-html --junitxml=reports/junit.xml`, nên khi chạy không cần truyền lại `--html=...`. Muốn in số liệu bằng `-s` (vd. TC_M7_54) thì thêm `-n 0` vì chế độ song song không hiện được `print` trực tiếp (số liệu `[TC_...]` của test tải vẫn được in dưới dòng PASS).
 
 ```bash
 # Chạy an toàn toàn bộ UI + API + Security (không bắn tải, không tạo đơn rác)

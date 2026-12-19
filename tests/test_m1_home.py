@@ -251,7 +251,7 @@ def test_TC_M1_22_blog_displays_only_published_posts(driver, api):
 def test_TC_M1_23_blog_invalid_slug_shows_not_found(driver):
     home = HomePage(driver)
     home.open("/blog/khong-ton-tai-abc")
-    body = home.get_body_text().lower()
+    body = home.wait_body_contains_any(("không tìm thấy", "404"))
     assert "không tìm thấy" in body or "404" in body
 
 

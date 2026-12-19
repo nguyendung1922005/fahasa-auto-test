@@ -42,7 +42,8 @@ def test_TC_M6_03_employee_accesses_admin_dashboard(employee_driver):
     home.open_admin_page("/admin/dashboard")
     assert "/admin" in employee_driver.current_url
     sidebar = home.get_admin_sidebar_text().lower()
-    for item in ("tổng quan", "sách", "đơn hàng"):
+    # Menu admin đã đổi tên: "Quản lý Sản phẩm" (trước là Sách), "Bán hàng" (trước là Đơn hàng)
+    for item in ("tổng quan", "sản phẩm", "bán hàng"):
         assert item in sidebar
 
 

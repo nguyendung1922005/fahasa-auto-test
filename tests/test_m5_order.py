@@ -1,6 +1,7 @@
 import pytest
 
 from pages.cart_page import CartPage
+from pages.locators import CheckoutLocators
 from utils.config import Config
 from utils.data_helpers import extract_items
 
@@ -22,8 +23,10 @@ def test_TC_M5_01_checkout_displays_sections_and_required_marks(customer_driver,
     cart = CartPage(customer_driver)
     cart.open_checkout()
     body = cart.get_body_text().lower()
-    for kw in ("địa chỉ giao hàng", "phương thức vận chuyển", "phương thức thanh toán", "mã giảm giá"):
+    for kw in ("địa chỉ giao hàng", "phương thức vận chuyển", "phương thức thanh toán"):
         assert kw in body, f"Thiếu khu vực '{kw}' trên trang /checkout"
+    # Khu vực mã giảm giá không còn tiêu đề chữ, chỉ còn ô "Nhập mã giảm giá" + nút "Áp dụng"
+    assert cart.is_visible(CheckoutLocators.VOUCHER_INPUT), "Thiếu ô nhập mã giảm giá trên trang /checkout"
     assert cart.count_required_markers() >= 4
 
 
@@ -34,8 +37,12 @@ def test_TC_M5_03_checkout_empty_fields_blocked(customer_driver, clean_customer_
     clean_customer_cart.add_to_cart(book.get("data", book).get("book_id"), 1)
     cart = CartPage(customer_driver)
     cart.open_checkout()
+    if not cart.use_new_empty_address():
+        pytest.fail("Không xoá trắng được form địa chỉ — dừng để tránh tạo đơn thật")
     cart.click_place_order()
-    assert "địa chỉ" in cart.get_toast_or_alert_text().lower()
+    msg = cart.get_toast_or_alert_text().lower()
+    # Web báo một trong hai thông điệp tuỳ ô nào được kiểm tra trước
+    assert "địa chỉ" in msg or "thông tin người nhận" in msg, f"Không thấy thông báo chặn đặt hàng: {msg!r}"
 
 
 @pytest.mark.m5

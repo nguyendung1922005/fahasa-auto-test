@@ -43,12 +43,22 @@ class HomePage(BasePage):
         inp.clear()
         inp.send_keys(keyword)
         inp.send_keys(Keys.ENTER)
+        self._wait_search_page()
 
     def search_by_button(self, keyword: str) -> None:
         inp = self.find(HomeLocators.SEARCH_INPUT)
         inp.clear()
         inp.send_keys(keyword)
         self.click(HomeLocators.SEARCH_BUTTON)
+        self._wait_search_page()
+
+    def _wait_search_page(self) -> None:
+        # Từ khoá rỗng thì trang không chuyển (TC_M3_08), nên chỉ chờ "mềm"
+        try:
+            self.wait_url_contains("search=", timeout=4)
+        except TimeoutException:
+            return
+        self.wait_for_result_count()
 
     def type_search_for_autocomplete(self, keyword: str) -> None:
         inp = self.find(HomeLocators.SEARCH_INPUT)
@@ -108,9 +118,11 @@ class HomePage(BasePage):
         inp = self.find(HomeLocators.CHATBOT_INPUT)
         inp.clear()
         inp.send_keys(message)
-        if self.is_visible(HomeLocators.CHATBOT_SEND, timeout=2):
-            self.click(HomeLocators.CHATBOT_SEND)
+        send = self.find_all(HomeLocators.CHATBOT_SEND)
+        if send and send[0].is_displayed() and send[0].is_enabled():
+            send[0].click()
         else:
+            # Nút gửi bị khoá khi tin nhắn rỗng: thử Enter như người dùng
             inp.send_keys(Keys.ENTER)
 
     def get_chat_messages_text(self) -> str:
@@ -125,6 +137,11 @@ class HomePage(BasePage):
             return False
 
     def get_blog_cards(self) -> list:
+        # Danh sách bài viết tải bất đồng bộ sau khi trang sẵn sàng
+        try:
+            WebDriverWait(self.driver, 6).until(lambda d: d.find_elements(*BlogLocators.POST_CARDS))
+        except TimeoutException:
+            return []
         return self.find_all(BlogLocators.POST_CARDS)
 
     def open_admin_page(self, path: str) -> None:

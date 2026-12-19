@@ -10,8 +10,7 @@ class CatalogPage(BasePage):
         return m.group(0) if m else ""
 
     def parse_result_count(self) -> int:
-        m = re.search(r"Tìm thấy\s+(\d+)\s+cuốn sách", self.get_body_text())
-        return int(m.group(1)) if m else -1
+        return self.wait_for_result_count()
 
     def get_book_title(self) -> str:
         return self.get_text(CatalogLocators.BOOK_TITLE)
@@ -42,7 +41,10 @@ class CatalogPage(BasePage):
 
     def increase_qty(self, times: int = 1) -> None:
         for _ in range(times):
-            self.click(CatalogLocators.QTY_PLUS_BTN)
+            btn = self.find(CatalogLocators.QTY_PLUS_BTN)
+            if not btn.is_enabled():
+                break  # nút "+" bị khoá khi đã chạm tồn kho
+            btn.click()
 
     def decrease_qty(self, times: int = 1) -> None:
         for _ in range(times):
@@ -53,6 +55,8 @@ class CatalogPage(BasePage):
 
     def click_buy_now(self) -> None:
         self.click(CatalogLocators.BUY_NOW_BTN)
+        # Khách chưa đăng nhập bị chặn bằng alert "Vui lòng đăng nhập để mua sắm!"
+        self.accept_alert_after_action()
 
     def get_breadcrumb_text(self) -> str:
         return self.get_text(CatalogLocators.BREADCRUMB)

@@ -10,6 +10,9 @@ from utils.api_client import SahafaApiClient
 from utils.config import Config
 from utils.data_helpers import extract_token
 
+# Output gọn, có màu + bảng tổng hợp (tắt bằng --classic)
+pytest_plugins = ["utils.pretty_reporter"]
+
 
 def pytest_addoption(parser):
     parser.addoption(
@@ -22,6 +25,22 @@ def pytest_addoption(parser):
 
 def pytest_configure(config):
     Path("reports/screenshots").mkdir(parents=True, exist_ok=True)
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_collection_modifyitems(config, items):
+    """Chia nhóm cho chế độ chạy song song (pytest-xdist --dist loadgroup).
+
+    Mỗi hàm test được phát cho một luồng (worker) riêng. Riêng các test dùng chung
+    trạng thái trên server (giỏ hàng/hồ sơ của cùng tài khoản customer, đơn hàng...)
+    được gom vào một nhóm để chạy lần lượt trên cùng 1 worker, tránh giẫm dữ liệu nhau.
+    Các test chịu tải cũng chạy lần lượt để số liệu đo không bị nhiễu bởi nhau.
+    """
+    for item in items:
+        if item.get_closest_marker("load"):
+            item.add_marker(pytest.mark.xdist_group("load"))
+        elif item.get_closest_marker("destructive") or "clean_customer_cart" in item.fixturenames:
+            item.add_marker(pytest.mark.xdist_group("shared_state"))
 
 
 def _build_chrome_options(headless: bool, mobile: bool = False) -> Options:
@@ -90,6 +109,7 @@ def pytest_runtest_makereport(item, call):
         b64 = drv.get_screenshot_as_base64()
     except Exception:
         return
+    report.user_properties.append(("screenshot", shot_path.as_posix()))
 
     pytest_html = item.config.pluginmanager.getplugin("html")
     if pytest_html is not None:
